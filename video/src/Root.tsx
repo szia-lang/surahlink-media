@@ -62,6 +62,11 @@ import {Hud, HU_DURATION} from './stories9/Hud';
 import {Hundred, HD_DURATION} from './stories9/Hundred';
 import {FourBirds, FB_DURATION} from './stories9/FourBirds';
 import {Dawud, DW_DURATION} from './stories9/Dawud';
+import {IsaCradle, IC_DURATION} from './stories9/IsaCradle';
+import {Ayyub, AY_DURATION} from './stories9/Ayyub';
+import {Badr, BD_DURATION} from './stories9/Badr';
+import {Bilal, BL_DURATION} from './stories9/Bilal';
+import {Thawr, TW_DURATION} from './stories9/Thawr';
 import {PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, HOOK_DURATIONS} from './hooks/HookTests';
 
 // 1080x1920 = vertical format for Reels / TikTok / Shorts
@@ -133,6 +138,11 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Hundred" component={Hundred} durationInFrames={Math.round(HD_DURATION * 60)} fps={60} width={1080} height={1920} />
     <Composition id="FourBirds" component={FourBirds} durationInFrames={Math.round(FB_DURATION * 60)} fps={60} width={1080} height={1920} />
     <Composition id="Dawud" component={Dawud} durationInFrames={Math.round(DW_DURATION * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="IsaCradle" component={IsaCradle} durationInFrames={Math.round(IC_DURATION * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="Ayyub" component={Ayyub} durationInFrames={Math.round(AY_DURATION * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="Badr" component={Badr} durationInFrames={Math.round(BD_DURATION * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="Bilal" component={Bilal} durationInFrames={Math.round(BL_DURATION * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="Thawr" component={Thawr} durationInFrames={Math.round(TW_DURATION * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusA" component={YunusA} durationInFrames={Math.round(HOOK_DURATIONS.YunusA * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusB" component={YunusB} durationInFrames={Math.round(HOOK_DURATIONS.YunusB * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusC" component={YunusC} durationInFrames={Math.round(HOOK_DURATIONS.YunusC * 60)} fps={60} width={1080} height={1920} />
