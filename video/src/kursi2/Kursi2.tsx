@@ -71,7 +71,7 @@ const CityWindows: React.FC<{t: number; answered?: boolean}> = ({t, answered}) =
 );
 
 // ---------- shots ----------
-const HookSpace: React.FC = () => {
+export const HookSpace: React.FC = () => {
   const t = useT();
   const r = ez(t, 0, 3.4, 170, 60);
   return (
@@ -83,7 +83,7 @@ const HookSpace: React.FC = () => {
   );
 };
 
-const Seal: React.FC = () => {
+export const Seal: React.FC = () => {
   const t = useT();
   const drop = ez(t, 0.4, 0.75, 0, 1);
   return (
@@ -100,12 +100,12 @@ const Seal: React.FC = () => {
   );
 };
 
-const Windows: React.FC<{answered?: boolean}> = ({answered}) => {
+export const Windows: React.FC<{answered?: boolean}> = ({answered}) => {
   const t = useT();
   return <Stage cam={cam(ez(t, 0, 3.9, answered ? 1.2 : 1, answered ? 1 : 1.2), 180, 420)}><CityWindows t={t} answered={answered} /></Stage>;
 };
 
-const Courtyard: React.FC<{pulse?: boolean; answer?: boolean}> = ({pulse, answer}) => {
+export const Courtyard: React.FC<{pulse?: boolean; answer?: boolean}> = ({pulse, answer}) => {
   const t = useT();
   return (
     <Stage cam={cam(ez(t, 0, 4, 1.05, 1.18), 180, 450)}>
@@ -120,7 +120,7 @@ const Courtyard: React.FC<{pulse?: boolean; answer?: boolean}> = ({pulse, answer
   );
 };
 
-const MushafZoom: React.FC = () => {
+export const MushafZoom: React.FC = () => {
   const t = useT();
   return (
     <Stage cam={cam(ez(t, 0, 1, 1, 3.5), 180, 400)}>
@@ -131,7 +131,7 @@ const MushafZoom: React.FC = () => {
   );
 };
 
-const LightSpreads: React.FC = () => {
+export const LightSpreads: React.FC = () => {
   const t = useT();
   return (
     <Stage cam={cam(ez(t, 0, 5.2, 1, 1.08), 180, 380)}>
@@ -143,7 +143,7 @@ const LightSpreads: React.FC = () => {
   );
 };
 
-const WorldAsleep: React.FC = () => {
+export const WorldAsleep: React.FC = () => {
   const t = useT();
   return (
     <Stage cam={cam(ez(t, 0, 2, 1.1, 1), 180, 420)}>
@@ -161,7 +161,7 @@ const WorldAsleep: React.FC = () => {
   );
 };
 
-const PullBack: React.FC = () => {
+export const PullBack: React.FC = () => {
   const t = useT();
   const p = ez(t, 0, 3.8, 0, 1);
   return (
@@ -177,7 +177,7 @@ const PullBack: React.FC = () => {
   );
 };
 
-const GalaxyShot: React.FC = () => {
+export const GalaxyShot: React.FC = () => {
   const t = useT();
   return (
     <Stage>
@@ -189,7 +189,7 @@ const GalaxyShot: React.FC = () => {
   );
 };
 
-const ShieldHouse: React.FC = () => {
+export const ShieldHouse: React.FC = () => {
   const t = useT();
   const s = ez(t, 0.3, 1.6, 0, 1);
   return (
@@ -207,7 +207,7 @@ const ShieldHouse: React.FC = () => {
   );
 };
 
-const PathToJannah: React.FC = () => {
+export const PathToJannah: React.FC = () => {
   const t = useT();
   const path = ez(t, 1, 4.5, 0, 1);
   return (
@@ -223,7 +223,7 @@ const PathToJannah: React.FC = () => {
 
 // ---------- overlays ----------
 // Glowing gold title floating in space (no card), visible from frame 1.
-const SpaceTitle: React.FC = () => {
+export const SpaceTitle: React.FC = () => {
   const f = useCurrentFrame();
   const glow = 18 + 8 * Math.sin(f / 10);
   return (

@@ -33,6 +33,18 @@ When the owner says "just make them", don't ask for confirmation: pick ideas, wr
 - Host character **Amir** (`src/characters/amir.ts`): faceless, green thobe, white kufi. Poses: idle, point, read, phone, dua, react, back + walk cycle.
 - Sound effects in `public/sfx/` (impact, whoosh, underwater, storm, whale, shimmer, crowd, door, pop, tick, ding). Use them: impact on frame 1, whoosh on cuts, ambience under scenes, shimmer on ayah cards. No music (many viewers avoid it).
 
+## THE WINNING FORMAT (owner, Dec 1) - use this for every new video
+Owner: Kursi2 ("Ayat al-Kursi is the greatest ayah in the entire Quran... the Prophet ﷺ said it himself") got the MOST views of anything.
+Why it worked: calm narrator, hook straight to the point, full context of what is going on. Copy its structure exactly:
+  1. Bold claim on frame 1, spoken in the first sentence + glowing space title card (surah name, Arabic, one line).
+  2. Snapback: "That's not an opinion. The Prophet ﷺ said it himself." (an authentic hadith backs the claim).
+  3. Pain point: "And most people who recite it ... have no idea what it says."
+  4. The hadith story with a sourced HadithCard.
+  5. Walk through what the ayah/surah actually says, line by line (AyahCards).
+  6. Calm close: "Now you know what you're saying." / "Tonight, when you recite it, you'll know exactly what you're saying."
+  Narrator: Christopher with [softly], calm pace. Template: `src/stories10/Greatest.tsx` (reuses Kursi2's exported scenes).
+  First one in this format: Greatest (Al-Fatiha, the greatest surah, Bukhari), file 2026-12-01 - 6.
+
 ## What works (performance notes)
 - Best so far: Gog & Magog (loop), Ayat al-Kursi + Shaytan story, Surah Ad-Duha, Surah Abasa, Pharaoh's magicians.
 - Winners = one clear story + a twist + something viewers already recite or an end-times mystery.
@@ -59,6 +71,7 @@ When the owner says "just make them", don't ask for confirmation: pick ideas, wr
   1 Salih (shock reversal), 2 Hud ("have you ever...?"), 3 Hundred (impossible fact, 2:259), 4 FourBirds (curiosity gap, 2:260), 5 Dawud ("what if...?").
 - Nov 30: same curiosity style, files 2026-11-30 - 1..5, scenes in `src/stories9/kit6.tsx`:
   1 IsaCradle ("first words" question), 2 Ayyub ("how long could YOU...?"), 3 Badr (number shock), 4 Bilal ("one word"), 5 Thawr (suspense).
+- Dec 1: curiosity style, files 2026-12-01 - 1..5 (`src/stories9/kit7.tsx`): MusaFire, YusufDream, GardenOwners, Isra, MoonSplitVid.
 - ONE version per video with ONE hook. Never make hook variants or A/B/C versions of the same video (owner's rule). The old PoorA/B/C, YunusA/B/C compositions are retired.
 
 ## File naming (every video sent to the owner)
@@ -84,7 +97,7 @@ Understand what you recite with SuraLink, link in bio.
 
 ## Compositions (ids for `remotion render`)
 AlFil, GogMagog, Ibrahim, Musa, Kursi, Abasa, Duha, Kahf, Yusuf, Nuh, Maryam, Kawthar, Ikhlas, Kursi2,
-Dajjal, Pharaoh, Mulk, Poor, Yunus, PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, Habil, Qarun, Khidr, Cave, Night, Fatiha, Masad, Baqarah, Kafirun, Nasr, Zumar, Sharh, Takathur, Qadr, Cry, ZakariyaDua, Umar, MaryamFact, WestSunrise, Bismillah, FourAyat, Quiz, Texts, FearNot, Hamd, Duas, Quiz2, Texts2, RememberMe, Ant, Hoopoe, SeaSplit, Idols, Zamzam, Salih, Hud, Hundred, FourBirds, Dawud, IsaCradle, Ayyub, Badr, Bilal, Thawr, EndCard, AmirSheet.
+Dajjal, Pharaoh, Mulk, Poor, Yunus, PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, Habil, Qarun, Khidr, Cave, Night, Fatiha, Masad, Baqarah, Kafirun, Nasr, Zumar, Sharh, Takathur, Qadr, Cry, ZakariyaDua, Umar, MaryamFact, WestSunrise, Bismillah, FourAyat, Quiz, Texts, FearNot, Hamd, Duas, Quiz2, Texts2, RememberMe, Ant, Hoopoe, SeaSplit, Idols, Zamzam, Salih, Hud, Hundred, FourBirds, Dawud, IsaCradle, Ayyub, Badr, Bilal, Thawr, MusaFire, YusufDream, GardenOwners, Isra, MoonSplitVid, Greatest, EndCard, AmirSheet.
 Khidr and Cave are silent (text-only, sound effects): a cheaper format when credits are low.
 
 ## Scheduling in Meta Business Suite
