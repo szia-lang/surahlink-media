@@ -43,7 +43,7 @@ Why it worked: calm narrator, hook straight to the point, full context of what i
   5. Walk through what the ayah/surah actually says, line by line (AyahCards).
   6. Calm close: "Now you know what you're saying." / "Tonight, when you recite it, you'll know exactly what you're saying."
   Narrator: Christopher with [softly], calm pace. Template: `src/stories10/Greatest.tsx` (reuses Kursi2's exported scenes).
-  First one in this format: Greatest (Al-Fatiha, the greatest surah, Bukhari), file 2026-12-01 - 6.
+  First one in this format: Greatest (Al-Fatiha, the greatest surah, Bukhari), file 2026-11-30 - 11.
 
 ## What works (performance notes)
 - Best so far: Gog & Magog (loop), Ayat al-Kursi + Shaytan story, Surah Ad-Duha, Surah Abasa, Pharaoh's magicians.
@@ -71,7 +71,7 @@ Why it worked: calm narrator, hook straight to the point, full context of what i
   1 Salih (shock reversal), 2 Hud ("have you ever...?"), 3 Hundred (impossible fact, 2:259), 4 FourBirds (curiosity gap, 2:260), 5 Dawud ("what if...?").
 - Nov 30: same curiosity style, files 2026-11-30 - 1..5, scenes in `src/stories9/kit6.tsx`:
   1 IsaCradle ("first words" question), 2 Ayyub ("how long could YOU...?"), 3 Badr (number shock), 4 Bilal ("one word"), 5 Thawr (suspense).
-- Dec 1: curiosity style, files 2026-12-01 - 1..5 (`src/stories9/kit7.tsx`): MusaFire, YusufDream, GardenOwners, Isra, MoonSplitVid.
+- Nov 30 (second batch): curiosity style, files 2026-11-30 - 6..10 (`src/stories9/kit7.tsx`): MusaFire, YusufDream, GardenOwners, Isra, MoonSplitVid.
 - ONE version per video with ONE hook. Never make hook variants or A/B/C versions of the same video (owner's rule). The old PoorA/B/C, YunusA/B/C compositions are retired.
 
 ## File naming (every video sent to the owner)
