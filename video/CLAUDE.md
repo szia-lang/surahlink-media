@@ -43,7 +43,10 @@ Why it worked: calm narrator, hook straight to the point, full context of what i
   5. Walk through what the ayah/surah actually says, line by line (AyahCards).
   6. Calm close: "Now you know what you're saying." / "Tonight, when you recite it, you'll know exactly what you're saying."
   Narrator: Christopher with [softly], calm pace. Template: `src/stories10/Greatest.tsx` (reuses Kursi2's exported scenes).
-  First one in this format: Greatest (Al-Fatiha, the greatest surah, Bukhari), file 2026-11-30 - 11.
+  Glowing title for any surah: `src/stories10/SpaceTitle.tsx`.
+  Made so far: Greatest (Al-Fatiha, Bukhari) 2026-11-30 - 11; Dec 1 batch 2026-12-01 - 1..5: Third (Ikhlas = 1/3 of the Quran, Bukhari),
+  Refuge (Falaq & Nas, "never seen the like", Muslim), House (Baqarah, Shaytan flees, Muslim), TenAyat (Kahf first 10 vs Dajjal, Muslim),
+  Answered (dua of Yunus, Tirmidhi). Already used: Kursi greatest ayah, Fatiha greatest surah - pick new hadith-backed claims next time.
 
 ## What works (performance notes)
 - Best so far: Gog & Magog (loop), Ayat al-Kursi + Shaytan story, Surah Ad-Duha, Surah Abasa, Pharaoh's magicians.
@@ -97,7 +100,7 @@ Understand what you recite with SuraLink, link in bio.
 
 ## Compositions (ids for `remotion render`)
 AlFil, GogMagog, Ibrahim, Musa, Kursi, Abasa, Duha, Kahf, Yusuf, Nuh, Maryam, Kawthar, Ikhlas, Kursi2,
-Dajjal, Pharaoh, Mulk, Poor, Yunus, PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, Habil, Qarun, Khidr, Cave, Night, Fatiha, Masad, Baqarah, Kafirun, Nasr, Zumar, Sharh, Takathur, Qadr, Cry, ZakariyaDua, Umar, MaryamFact, WestSunrise, Bismillah, FourAyat, Quiz, Texts, FearNot, Hamd, Duas, Quiz2, Texts2, RememberMe, Ant, Hoopoe, SeaSplit, Idols, Zamzam, Salih, Hud, Hundred, FourBirds, Dawud, IsaCradle, Ayyub, Badr, Bilal, Thawr, MusaFire, YusufDream, GardenOwners, Isra, MoonSplitVid, Greatest, EndCard, AmirSheet.
+Dajjal, Pharaoh, Mulk, Poor, Yunus, PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, Habil, Qarun, Khidr, Cave, Night, Fatiha, Masad, Baqarah, Kafirun, Nasr, Zumar, Sharh, Takathur, Qadr, Cry, ZakariyaDua, Umar, MaryamFact, WestSunrise, Bismillah, FourAyat, Quiz, Texts, FearNot, Hamd, Duas, Quiz2, Texts2, RememberMe, Ant, Hoopoe, SeaSplit, Idols, Zamzam, Salih, Hud, Hundred, FourBirds, Dawud, IsaCradle, Ayyub, Badr, Bilal, Thawr, MusaFire, YusufDream, GardenOwners, Isra, MoonSplitVid, Greatest, Third, Refuge, House, TenAyat, Answered, EndCard, AmirSheet.
 Khidr and Cave are silent (text-only, sound effects): a cheaper format when credits are low.
 
 ## Scheduling in Meta Business Suite
