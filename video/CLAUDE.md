@@ -33,6 +33,23 @@ When the owner says "just make them", don't ask for confirmation: pick ideas, wr
 - Host character **Amir** (`src/characters/amir.ts`): faceless, green thobe, white kufi. Poses: idle, point, read, phone, dua, react, back + walk cycle.
 - Sound effects in `public/sfx/` (impact, whoosh, underwater, storm, whale, shimmer, crowd, door, pop, tick, ding). Use them: impact on frame 1, whoosh on cuts, ambience under scenes, shimmer on ayah cards. No music (many viewers avoid it).
 
+## "1 DUA" PLAYBOOK (owner, Dec 3) - the current format, from the owner's PDF (ran well on another account)
+8 beats in ~45-50 s: hook (title "1 DUA" small + big claim at frame 0, full glowing bubble) -> lean (3 pain chips, bubble drops) ->
+snapback ("But the Prophet ﷺ taught..."; beam, bubble returns, tilted stamp, empty set) -> proof (narrator + hadith quote card over
+an EMPTY masjid, Amir off screen) -> teach ("Line by line", one gold-Arabic + transliteration + English card per line; the bubble
+lights one panel per line) -> apply (tick chips, guardrail if needed, end stamp) -> CTA (phone: related ayah lighting word by word,
+then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "And remember...").
+- Kit: `src/stories11/playbook.tsx` (DuaVideo assembly, Bubble, DuaTitle, Chips, Stamp, LessonCard, EmptyMasjid, PhoneAyah, worlds).
+  Configs: `src/stories11/duas.tsx`. A fresh world every video (used: dusk cliff, storm rooftop, foggy forest, 3am apartment, moonlit bedroom).
+- Bubble on ~3 of 5 videos (protection topics). Shaytan only as embers. Never show the Prophet ﷺ, companions, narrators, angels.
+- Dua Arabic is NOT in the Quran dataset: it comes from `src/data/duas.json`, extracted as exact substrings from the Hisn al-Muslim
+  dataset (npm package "azkar", azkars.json). sunnah.com and GitHub CDNs are blocked here. Never type dua Arabic by hand.
+- Owner approved ~700-750 credits per video for this format (Dec 3). Narration: [softly], light silence trim, NO speed-up.
+  The voice reads the English meaning; Arabic + transliteration are on screen (avoids AI mispronouncing Arabic).
+- Caption (playbook): `<hook> <emoji>` / `Know what you're saying. Download SuraLink, link in bio.` / `#quran #muslimamerica #americanmuslim`
+- Dec 3 batch 2026-12-03 - 1..5: DuaForgive (Sayyid al-Istighfar, Bukhari 6306), DuaHarm (Bismillahil-ladhi, Abu Dawud/Tirmidhi),
+  DuaShaytan (100x tahlil, Bukhari 3293), DuaAnxiety (hamm & hazan, Bukhari 6369), DuaSleep (aslamtu nafsi, Bukhari 247).
+
 ## THE WINNING FORMAT (owner, Dec 1) - use this for every new video
 Owner: Kursi2 ("Ayat al-Kursi is the greatest ayah in the entire Quran... the Prophet ﷺ said it himself") got the MOST views of anything.
 Why it worked: calm narrator, hook straight to the point, full context of what is going on. Copy its structure exactly:
@@ -102,7 +119,7 @@ Understand what you recite with SuraLink, link in bio.
 
 ## Compositions (ids for `remotion render`)
 AlFil, GogMagog, Ibrahim, Musa, Kursi, Abasa, Duha, Kahf, Yusuf, Nuh, Maryam, Kawthar, Ikhlas, Kursi2,
-Dajjal, Pharaoh, Mulk, Poor, Yunus, PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, Habil, Qarun, Khidr, Cave, Night, Fatiha, Masad, Baqarah, Kafirun, Nasr, Zumar, Sharh, Takathur, Qadr, Cry, ZakariyaDua, Umar, MaryamFact, WestSunrise, Bismillah, FourAyat, Quiz, Texts, FearNot, Hamd, Duas, Quiz2, Texts2, RememberMe, Ant, Hoopoe, SeaSplit, Idols, Zamzam, Salih, Hud, Hundred, FourBirds, Dawud, IsaCradle, Ayyub, Badr, Bilal, Thawr, MusaFire, YusufDream, GardenOwners, Isra, MoonSplitVid, Greatest, Third, Refuge, House, TenAyat, Answered, MulkIntercede, Clouds, SleepSurah, Fath, Grey, EndCard, AmirSheet.
+Dajjal, Pharaoh, Mulk, Poor, Yunus, PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, Habil, Qarun, Khidr, Cave, Night, Fatiha, Masad, Baqarah, Kafirun, Nasr, Zumar, Sharh, Takathur, Qadr, Cry, ZakariyaDua, Umar, MaryamFact, WestSunrise, Bismillah, FourAyat, Quiz, Texts, FearNot, Hamd, Duas, Quiz2, Texts2, RememberMe, Ant, Hoopoe, SeaSplit, Idols, Zamzam, Salih, Hud, Hundred, FourBirds, Dawud, IsaCradle, Ayyub, Badr, Bilal, Thawr, MusaFire, YusufDream, GardenOwners, Isra, MoonSplitVid, Greatest, Third, Refuge, House, TenAyat, Answered, MulkIntercede, Clouds, SleepSurah, Fath, Grey, DuaForgive, DuaHarm, DuaShaytan, DuaAnxiety, DuaSleep, EndCard, AmirSheet.
 Khidr and Cave are silent (text-only, sound effects): a cheaper format when credits are low.
 
 ## Scheduling in Meta Business Suite
