@@ -21,7 +21,9 @@ When the owner says "just make them", don't ask for confirmation: pick ideas, wr
 ## Narration (ElevenLabs, connected as an MCP connector)
 - Voice: **Christopher - optimistic storyteller**, voice_id `RolvCZ4e0AkAR2dzyTx0`, model `eleven_v4`.
 - ALWAYS `generations_count: 1` (owner wants one take only, to save credits).
-- Delivery tags work: `[sad]`, `[softly]`, `[urgent]` (not spoken).
+- NO EMOTION (owner, Dec 4): neutral, plain, even delivery from Dec 4 on. Do NOT use delivery tags ([sad], [softly], [urgent],
+  [upbeat]) and don't write dramatic lines ("It was never about...", "Keep asking."); state the facts plainly. If Christopher still
+  sounds too emotive with no tags, offer the owner a short sample in a calmer, neutral voice before switching.
 - Processing: `ffmpeg -af "silenceremove=stop_periods=-1:stop_duration=0.15:stop_threshold=-32dB:stop_silence=0.12,atempo=1.1"`. Target 40-45 s max (use atempo up to 1.15 if needed).
 - Get word timings with faster-whisper (`base.en`, `word_timestamps=True`) on the processed file and time every cut/caption to them. Check the CTA line: the small model sometimes mishears "SuraLink"; "Quraysh" can sound like "Christ" in fast reads (fix by saying "the leaders of Quraysh").
 
@@ -44,7 +46,7 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
 - Bubble on ~3 of 5 videos (protection topics). Shaytan only as embers. Never show the Prophet ﷺ, companions, narrators, angels.
 - Dua Arabic is NOT in the Quran dataset: it comes from `src/data/duas.json`, extracted as exact substrings from the Hisn al-Muslim
   dataset (npm package "azkar", azkars.json). sunnah.com and GitHub CDNs are blocked here. Never type dua Arabic by hand.
-- Owner approved ~700-750 credits per video for this format (Dec 3). Narration: [softly], light silence trim, NO speed-up.
+- Owner approved ~700-750 credits per video for this format (Dec 3). Narration: neutral (no delivery tags, see Narration), light silence trim, NO speed-up.
   The voice reads the English meaning; Arabic + transliteration are on screen (avoids AI mispronouncing Arabic).
 - Caption (playbook): `<hook> <emoji>` / `Know what you're saying. Download SuraLink, link in bio.` / `#quran #muslimamerica #americanmuslim`
 - Dec 3 batch 2026-12-03 - 1..5: DuaForgive (Sayyid al-Istighfar, Bukhari 6306), DuaHarm (Bismillahil-ladhi, Abu Dawud/Tirmidhi),
@@ -59,7 +61,7 @@ Why it worked: calm narrator, hook straight to the point, full context of what i
   4. The hadith story with a sourced HadithCard.
   5. Walk through what the ayah/surah actually says, line by line (AyahCards).
   6. Calm close: "Now you know what you're saying." / "Tonight, when you recite it, you'll know exactly what you're saying."
-  Narrator: Christopher with [softly], calm pace. Template: `src/stories10/Greatest.tsx` (reuses Kursi2's exported scenes).
+  Narrator: Christopher, neutral delivery (no tags since Dec 4). Template: `src/stories10/Greatest.tsx` (reuses Kursi2's exported scenes).
   Glowing title for any surah: `src/stories10/SpaceTitle.tsx`.
   Made so far: Greatest (Al-Fatiha, Bukhari) 2026-11-30 - 11; Dec 1 batch 2026-12-01 - 1..5: Third (Ikhlas = 1/3 of the Quran, Bukhari),
   Refuge (Falaq & Nas, "never seen the like", Muslim), House (Baqarah, Shaytan flees, Muslim), TenAyat (Kahf first 10 vs Dajjal, Muslim),
