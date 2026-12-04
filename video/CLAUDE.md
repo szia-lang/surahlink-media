@@ -51,6 +51,11 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
 - Caption (playbook): `<hook> <emoji>` / `Know what you're saying. Download SuraLink, link in bio.` / `#quran #muslimamerica #americanmuslim`
 - Dec 3 batch 2026-12-03 - 1..5: DuaForgive (Sayyid al-Istighfar, Bukhari 6306), DuaHarm (Bismillahil-ladhi, Abu Dawud/Tirmidhi),
   DuaShaytan (100x tahlil, Bukhari 3293), DuaAnxiety (hamm & hazan, Bukhari 6369), DuaSleep (aslamtu nafsi, Bukhari 247).
+- Dec 4 batch 2026-12-04 - 1..3 (neutral narration, configs `src/stories11/duas2.tsx`, worlds `src/stories11/worlds2.tsx`):
+  DuaLeave (leaving the house, Abu Dawud 5095/Tirmidhi 3426, morning street + bubble), DuaDebt (debt like a mountain, Tirmidhi 3563,
+  bill mountain melting), DuaKarb (dua of distress, Bukhari 6346/Muslim 2730, low cloud ceiling lifting). Worlds used so far also:
+  front-door street, bill mountain, cloud-ceiling valley. "Ya Muqallibal-qulub" is NOT in the azkar dataset (can't use it).
+  Mark fixes in duas2.tsx (documented): doubled fatha in "وَلَاَ", and "بِفَضْلِكِ" -> "بِفَضْلِكَ" (dataset vowel slip).
 
 ## THE WINNING FORMAT (owner, Dec 1) - use this for every new video
 Owner: Kursi2 ("Ayat al-Kursi is the greatest ayah in the entire Quran... the Prophet ﷺ said it himself") got the MOST views of anything.
@@ -67,7 +72,9 @@ Why it worked: calm narrator, hook straight to the point, full context of what i
   Refuge (Falaq & Nas, "never seen the like", Muslim), House (Baqarah, Shaytan flees, Muslim), TenAyat (Kahf first 10 vs Dajjal, Muslim),
   Answered (dua of Yunus, Tirmidhi). Dec 2 batch 2026-12-02 - 1..5: MulkIntercede (Mulk intercedes, Tirmidhi/Abu Dawud),
   Clouds (Baqarah & Al Imran like two clouds, Muslim), SleepSurah (Kafirun before sleep, Abu Dawud/Tirmidhi), Fath (more beloved than
-  the world, Bukhari), Grey (Hud and its sisters, Tirmidhi). Already used: Kursi greatest ayah, Fatiha greatest surah - pick new hadith-backed claims next time.
+  the world, Bukhari), Grey (Hud and its sisters, Tirmidhi). Dec 4 (2026-12-04 - 4..5): Letters (every letter = 10 rewards, Alif Lam Meem, Tirmidhi 2910; letters sliced from the 2:1 dataset word),
+  Stumble (stumbling reader gets two rewards, Bukhari 4937/Muslim 798; Abasa 80:15-16 + 54:17).
+  Already used: Kursi greatest ayah, Fatiha greatest surah - pick new hadith-backed claims next time.
 
 ## What works (performance notes)
 - Best so far: Gog & Magog (loop), Ayat al-Kursi + Shaytan story, Surah Ad-Duha, Surah Abasa, Pharaoh's magicians.
@@ -121,7 +128,7 @@ Understand what you recite with SuraLink, link in bio.
 
 ## Compositions (ids for `remotion render`)
 AlFil, GogMagog, Ibrahim, Musa, Kursi, Abasa, Duha, Kahf, Yusuf, Nuh, Maryam, Kawthar, Ikhlas, Kursi2,
-Dajjal, Pharaoh, Mulk, Poor, Yunus, PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, Habil, Qarun, Khidr, Cave, Night, Fatiha, Masad, Baqarah, Kafirun, Nasr, Zumar, Sharh, Takathur, Qadr, Cry, ZakariyaDua, Umar, MaryamFact, WestSunrise, Bismillah, FourAyat, Quiz, Texts, FearNot, Hamd, Duas, Quiz2, Texts2, RememberMe, Ant, Hoopoe, SeaSplit, Idols, Zamzam, Salih, Hud, Hundred, FourBirds, Dawud, IsaCradle, Ayyub, Badr, Bilal, Thawr, MusaFire, YusufDream, GardenOwners, Isra, MoonSplitVid, Greatest, Third, Refuge, House, TenAyat, Answered, MulkIntercede, Clouds, SleepSurah, Fath, Grey, DuaForgive, DuaHarm, DuaShaytan, DuaAnxiety, DuaSleep, EndCard, AmirSheet.
+Dajjal, Pharaoh, Mulk, Poor, Yunus, PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, Habil, Qarun, Khidr, Cave, Night, Fatiha, Masad, Baqarah, Kafirun, Nasr, Zumar, Sharh, Takathur, Qadr, Cry, ZakariyaDua, Umar, MaryamFact, WestSunrise, Bismillah, FourAyat, Quiz, Texts, FearNot, Hamd, Duas, Quiz2, Texts2, RememberMe, Ant, Hoopoe, SeaSplit, Idols, Zamzam, Salih, Hud, Hundred, FourBirds, Dawud, IsaCradle, Ayyub, Badr, Bilal, Thawr, MusaFire, YusufDream, GardenOwners, Isra, MoonSplitVid, Greatest, Third, Refuge, House, TenAyat, Answered, MulkIntercede, Clouds, SleepSurah, Fath, Grey, DuaForgive, DuaHarm, DuaShaytan, DuaAnxiety, DuaSleep, DuaLeave, DuaDebt, DuaKarb, Letters, Stumble, EndCard, AmirSheet.
 Khidr and Cave are silent (text-only, sound effects): a cheaper format when credits are low.
 
 ## Scheduling in Meta Business Suite
