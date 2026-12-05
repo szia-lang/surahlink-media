@@ -57,6 +57,12 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   front-door street, bill mountain, cloud-ceiling valley. "Ya Muqallibal-qulub" is NOT in the azkar dataset (can't use it).
   Mark fixes in duas2.tsx (documented): doubled fatha in "وَلَاَ", and "بِفَضْلِكِ" -> "بِفَضْلِكَ" (dataset vowel slip).
 
+- WHAT MAKES A DUA VIDEO WIN (owner, Dec 5): best were DuaDebt ("debt as big as a mountain"), DuaSleep ("before you sleep")
+  and DuaKarb ("when things get heavy"). Why: the HOOK VISUAL literally shows the dua's topic, big and on frame 0 (a mountain of
+  bills, a bed at night, a cloud ceiling pressing down), so viewers get the context instantly; the title, the visual and the
+  narration all say the same thing and push it forward together. Every new dua: pick a topic people instantly recognise, open on
+  one huge literal image of it, and keep that same image transforming as each line is taught (mountain melts, ceiling lifts).
+
 ## THE WINNING FORMAT (owner, Dec 1) - use this for every new video
 Owner: Kursi2 ("Ayat al-Kursi is the greatest ayah in the entire Quran... the Prophet ﷺ said it himself") got the MOST views of anything.
 Why it worked: calm narrator, hook straight to the point, full context of what is going on. Copy its structure exactly:
