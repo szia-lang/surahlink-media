@@ -88,6 +88,7 @@ import {Letters, LT_DURATION} from './stories10/Letters';
 import {Stumble, SB_DURATION} from './stories10/Stumble';
 import {DuaLeave, DuaDebt, DuaKarb, leave, debt, karb} from './stories11/duas2';
 import {DuaAnger, DuaRain, DuaFire, DuaSick, DuaCar, anger as dAnger, rain as dRain, fire as dFire, sick as dSick, car as dCar} from './stories11/duas3';
+import {DuaWake, DuaWind, DuaEat, DuaFear, DuaMost, wake as dWake, wind as dWind, eat as dEat, fear as dFear, most as dMost} from './stories11/duas4';
 import {PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, HOOK_DURATIONS} from './hooks/HookTests';
 
 // 1080x1920 = vertical format for Reels / TikTok / Shorts
@@ -195,6 +196,11 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="DuaFire" component={DuaFire} durationInFrames={Math.round(dFire.duration * 60)} fps={60} width={1080} height={1920} />
     <Composition id="DuaSick" component={DuaSick} durationInFrames={Math.round(dSick.duration * 60)} fps={60} width={1080} height={1920} />
     <Composition id="DuaCar" component={DuaCar} durationInFrames={Math.round(dCar.duration * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="DuaWake" component={DuaWake} durationInFrames={Math.round(dWake.duration * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="DuaWind" component={DuaWind} durationInFrames={Math.round(dWind.duration * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="DuaEat" component={DuaEat} durationInFrames={Math.round(dEat.duration * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="DuaFear" component={DuaFear} durationInFrames={Math.round(dFear.duration * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="DuaMost" component={DuaMost} durationInFrames={Math.round(dMost.duration * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusA" component={YunusA} durationInFrames={Math.round(HOOK_DURATIONS.YunusA * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusB" component={YunusB} durationInFrames={Math.round(HOOK_DURATIONS.YunusB * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusC" component={YunusC} durationInFrames={Math.round(HOOK_DURATIONS.YunusC * 60)} fps={60} width={1080} height={1920} />
