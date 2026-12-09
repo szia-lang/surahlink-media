@@ -36,7 +36,7 @@ export const PrayerWorld: React.FC<WorldProps> = ({mode, n, total}) => {
   const calm = step >= 2 ? (mode === 'teach' ? ez(t, 0, 1.5, 0, 1) : 1) : 0;
   const speed = mode === 'hook' ? 1.3 : 0.7;
   return (
-    <Stage cam={loopCam(mode, t, 180, 330)}>
+    <Stage cam={loopCam(mode, t, 180, 385)}>
       <Rf x={0} y={0} w={360} h={500} c={calm > 0.5 ? '#4a4660' : '#2e2a40'} />
       {Array.from({length: 9}, (_, i) => <Rf key={i} x={i * 44 - 10} y={0} w={2} h={500} c="#26223a" o={0.6} />)}
       <Rf x={130} y={110} w={100} h={130} c="#1a1e34" /><Rf x={136} y={116} w={88} h={118} c={calm > 0.5 ? '#f8e2a8' : '#2a3460'} />
@@ -141,7 +141,7 @@ export const JobWorld: React.FC<WorldProps> = ({mode, n, total}) => {
   return (
     <Stage cam={loopCam(mode, t, 180, 290)}>
       <Bands c={morning ? ['#f6c890', '#f8d4a4', '#fae0b8', '#fcecd0', '#fef6e6'] : ['#2c3248', '#30364e', '#343a54', '#383e5a', '#3c4260']} />
-      {split > 0 && <g shapeRendering="auto" opacity={split}><rect x={150} y={250} width={60} height={250} fill="#ffd88a" /><rect x={156} y={256} width={48} height={244} fill="#fff1c0" /><circle cx={180} cy={380} r={70 + split * 40} fill="#fff1c0" opacity={0.3} /></g>}
+      {split > 0 && <g shapeRendering="auto"><rect x={180 - 30 * split} y={250} width={60 * split} height={270} fill="#ffd88a" /><rect x={180 - 24 * split} y={256} width={48 * split} height={264} fill="#fff1c0" /><circle cx={180} cy={380} r={70 + split * 40} fill="#fff1c0" opacity={0.3} /></g>}
       {fly < 1 && <g shapeRendering="auto" opacity={1 - fly}>
         {sheets.map((s) => sheet(s.x + s.side * split * 70 * (1 - s.y / 600) * 1.6, s.y - fly * 300, s.r, s.i, step === 1 && s.y < 260 ? 1 : 0))}
       </g>}
