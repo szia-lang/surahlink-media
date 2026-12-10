@@ -93,6 +93,10 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   DuaJob (when you need a job, "ilman nafi'an wa rizqan tayyiban", Umm Salamah, Ibn Majah 925; tower of rejection letters parts on a doorway,
   sheets fly off as paper birds; 51:22). Hisn Ids 1743, 3239, 992. Narration ~1,864 credits for the 3.
 
+- SOUND (owner, Dec 10): from now on NO sound effects in the hook (no impact/whoosh PUNCH cues) and barely any sfx anywhere:
+  the narration carries the video. Next dua video: drop `PUNCH` from the config and strip the default cues in DuaVideo
+  (playbook.tsx `sfx` array) down to almost nothing. Existing videos stay as they are.
+
 - WHAT MAKES A DUA VIDEO WIN (owner, Dec 5): best were DuaDebt ("debt as big as a mountain"), DuaSleep ("before you sleep")
   and DuaKarb ("when things get heavy"). Why: the HOOK VISUAL literally shows the dua's topic, big and on frame 0 (a mountain of
   bills, a bed at night, a cloud ceiling pressing down), so viewers get the context instantly; the title, the visual and the
