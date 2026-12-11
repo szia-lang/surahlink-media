@@ -147,13 +147,14 @@ export type DuaConfig = {
   ticks: [number, string][]; guardrail?: [number, string];
   phone: {refKey: keyof typeof ayat; range: [number, number]; tr: string; label: string};
   sfx?: Cue[];
+  quiet?: boolean; // owner, Dec 10: no sfx at all (narration only); c.sfx still applies if given
 };
 export const DuaVideo: React.FC<{c: DuaConfig}> = ({c}) => {
   const total = c.lines.length;
   const W = c.World;
   const seg = (a: number, b: number, el: React.ReactNode, key: string) => <Sequence key={key} from={F(a)} durationInFrames={Math.max(1, F(b) - F(a))}>{el}</Sequence>;
   const teachStart = c.proofEnd;
-  const sfx: Cue[] = [
+  const sfx: Cue[] = c.quiet ? (c.sfx ?? []) : [
     [0, 'shimmer', 0.5, 3], [c.hookEnd, 'whoosh', 0.35, 1.5], [c.hookEnd + 0.8, 'impact', 0.3, 1.5],
     [c.leanEnd, 'shimmer', 0.55, 3], [c.snapStamp[0], 'impact', 0.6, 1.5], [c.snapEnd, 'whoosh', 0.3, 1.5],
     ...c.lines.map((l): Cue => [l.start, 'ding', 0.22, 1.5]),
