@@ -23,7 +23,7 @@ export const greencard: DuaConfig = {
 };
 export const laidoff: DuaConfig = {
   audio: 'audio/dua-laidoff.mp3', duration: 35.6, World: LayoffWorld, quiet: true,
-  title: <DuaTitle lines={[['LAID OFF', W], ['TODAY?', R]]} sub="SAY THIS BEFORE YOU DO ANYTHING ELSE" />,
+  title: <DuaTitle lines={[['LAID OFF', W], ['TODAY?', R]]} sub="SAY THIS FIRST" />,
   hookEnd: 3.9, leanEnd: 14.0, snapEnd: 19.3, proofEnd: 22.2, applyStart: 26.85, ctaStart: 29.8, endCardStart: 30.6, loopStart: 31.4,
   pains: [[4.0, 'ROLE ELIMINATED'], [6.64, 'BADGE STOPS WORKING'], [8.24, 'RENT DUE ON THE 1ST'], [11.6, 'PANIC. BLAME.']], snapStamp: [17.4, 'WHEN HE SAW SOMETHING HE DISLIKED'],
   proof: {source: 'AISHA · SUNAN IBN MAJAH 3803', text: 'When the Prophet ﷺ saw something he disliked, he would say: All praise is for Allah in every situation', gold: 'in every situation', size: 44},
@@ -33,7 +33,7 @@ export const laidoff: DuaConfig = {
     {ar: duas.badnews[1], tr: 'ʿalā kulli ḥāl', en: 'in every situation', start: 25.24, end: 26.85},
   ],
   ticks: [[26.9, 'SAY IT'], [27.76, 'TAKE A BREATH'], [28.92, 'UPDATE YOUR RESUME']],
-  phone: {refKey: '2:155', range: [0, 11], tr: 'And We will surely test you with something of fear and hunger and a loss of wealth and lives and fruits, but give good tidings to the patient', label: 'SURAH AL-BAQARAH · 2:155'},
+  phone: {refKey: '2:155', range: [10, 11], tr: 'but give good tidings to the patient', label: 'SURAH AL-BAQARAH · 2:155'},
 };
 export const clothes: DuaConfig = {
   audio: 'audio/dua-clothes.mp3', duration: 38.5, World: ClothesWorld, quiet: true,
