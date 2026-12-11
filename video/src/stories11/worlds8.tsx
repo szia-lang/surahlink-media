@@ -34,7 +34,7 @@ export const SleeplessWorld: React.FC<WorldProps> = ({mode, n, total}) => {
   const settle = step >= 3 ? (mode === 'teach' ? ez(t, 0, 1.8, 0, 1) : 1) : 0;
   const mins = 12 + Math.floor(t / 6);
   return (
-    <Stage cam={loopCam(mode, t, 260, 230)}>
+    <Stage cam={loopCam(mode, t, 214, 345)}>
       <Rf x={0} y={0} w={360} h={640} c="#1e2034" />
       <Rf x={30} y={70} w={130} h={170} c="#12142a" /><Rf x={36} y={76} w={118} h={158} c={stars > 0 ? '#1c2a5a' : '#161c3a'} />
       {stars > 0 && Array.from({length: 22}, (_, i) => <Rf key={i} x={40 + random('sx' + i) * 108} y={80 + random('sy' + i) * 148} w={2} h={2} c="#fff6d8" o={stars * (0.5 + 0.5 * Math.sin(t * 2 + i))} />)}
@@ -42,9 +42,9 @@ export const SleeplessWorld: React.FC<WorldProps> = ({mode, n, total}) => {
       <Rf x={93} y={76} w={4} h={158} c="#12142a" /><Rf x={36} y={153} w={118} h={4} c="#12142a" />
       {settle > 0 && <g shapeRendering="auto" opacity={settle}><polygon points="40,234 150,234 330,560 120,560" fill="#cfe0ff" opacity={0.14} /></g>}
       <g shapeRendering="auto" opacity={1 - settle * 0.75}>
-        <rect x={196} y={150} width={140} height={78} rx={10} fill="#0c0e18" />
-        <text x={266} y={207} textAnchor="middle" fontSize={48} fontWeight={900} fill="#ff4a3a" fontFamily="monospace">{`3:${mins}`}</text>
-        <rect x={196} y={150} width={140} height={78} rx={10} fill="#ff4a3a" opacity={0.08 + 0.04 * Math.sin(t * 4)} />
+        <rect x={150} y={262} width={140} height={78} rx={10} fill="#0c0e18" />
+        <text x={220} y={319} textAnchor="middle" fontSize={48} fontWeight={900} fill="#ff4a3a" fontFamily="monospace">{`3:${mins}`}</text>
+        <rect x={150} y={262} width={140} height={78} rx={10} fill="#ff4a3a" opacity={0.08 + 0.04 * Math.sin(t * 4)} />
       </g>
       <Rf x={0} y={400} w={360} h={240} c="#2a2840" />
       <Rf x={10} y={360} w={20} h={170} c="#5a3e2a" /><Rf x={330} y={380} w={20} h={150} c="#5a3e2a" />
@@ -62,7 +62,7 @@ export const SleeplessWorld: React.FC<WorldProps> = ({mode, n, total}) => {
           {phoneOff < 1 && <circle cx={15} cy={10} r={40} fill="#bfe0ff" opacity={0.18 * (1 - phoneOff)} />}
         </g>
       </g>
-      {(mode === 'hook' || mode === 'lean') && <g shapeRendering="auto">{[0, 1, 2].map((i) => { const p = (t * 0.8 + i / 3) % 1; return <path key={i} d={`M${200 + i * 18} ${380 - p * 70} q8 -8 0 -16 q-8 -8 0 -16`} stroke="#9aa8d8" strokeWidth={3} fill="none" opacity={1 - p} />; })}</g>}
+      {(mode === 'hook' || mode === 'lean') && <g shapeRendering="auto">{[0, 1, 2].map((i) => { const p = (t * 0.8 + i / 3) % 1; return <path key={i} d={`M${60 + i * 18} ${390 - p * 70} q8 -8 0 -16 q-8 -8 0 -16`} stroke="#9aa8d8" strokeWidth={3} fill="none" opacity={1 - p} />; })}</g>}
       {settle > 0 && Array.from({length: 3}, (_, i) => { const p = (t * 0.3 + i / 3) % 1; return <g key={'z' + i} shapeRendering="auto"><text x={120 + p * 30} y={390 - p * 80} fontSize={14 + i * 3} fontWeight={900} fill="#cfe0ff" opacity={(1 - p) * settle} fontFamily="sans-serif">z</text></g>; })}
       {mode === 'snap' && <Beam t={t} x={180} />}
     </Stage>
@@ -88,7 +88,7 @@ export const MajlisWorld: React.FC<WorldProps> = ({mode, n, total}) => {
   const cols = ['#c0392b', '#8e2d6a', '#a8401e', '#7a2a4a'];
   const mix = (c: string) => (grey > 0 ? '#6a6a78' : c);
   return (
-    <Stage cam={loopCam(mode, t, 180, 250)}>
+    <Stage cam={loopCam(mode, t, 180, 320)}>
       <Bands c={clear ? ['#f2dcb8', '#f4e2c4', '#f6e8d0', '#f8eedc', '#faf4e8'] : ['#3a2c34', '#40303a', '#463440', '#4c3846', '#523c4c']} />
       {[50, 150, 250].map((x, i) => <g key={i} shapeRendering="auto"><rect x={x} y={60} width={60} height={110} rx={30} fill={clear ? '#fff1c0' : '#2a1e26'} /><rect x={x + 4} y={64} width={52} height={102} rx={26} fill={clear ? '#fff6d8' : '#5a4a6a'} opacity={0.8} /></g>)}
       {[0, 1, 2].map((i) => <g key={'l' + i} shapeRendering="auto"><rect x={78 + i * 100} y={170} width={4} height={40} fill="#2a1e26" /><circle cx={80 + i * 100} cy={216} r={10} fill={clear ? '#ffe08a' : '#c8a060'} opacity={0.9} /></g>)}
