@@ -47,7 +47,7 @@ export const MoveInWorld: React.FC<WorldProps> = ({mode, n, total}) => {
   const swing = Math.sin(t * (mode === 'hook' ? 5 : 1.6)) * (mode === 'hook' ? 9 : 4);
   const dark = mode === 'lean' ? ez(t, 0, 1.5, 0.45, 0.75) : 0.6 * (1 - clear);
   return (
-    <Stage cam={loopCam(mode, t, 180, 290)}>
+    <Stage cam={loopCam(mode, t, 200, 280)}>
       <Rf x={0} y={0} w={360} h={640} c="#e6dfd2" />
       <Rf x={0} y={150} w={360} h={4} c="#d6cebe" />
       <g shapeRendering="auto">
@@ -119,10 +119,10 @@ export const FlightWorld: React.FC<WorldProps> = ({mode, n, total}) => {
     ['IAH', 'HOUSTON', 'DELAYED', '#ffb04a'],
   ];
   return (
-    <Stage cam={loopCam(mode, t, 180, 200)}>
+    <Stage cam={loopCam(mode, t, 180, 380)}>
       <Rf x={0} y={0} w={360} h={640} c="#cfd4dc" />
       {/* window + tarmac + plane */}
-      <g shapeRendering="auto">
+      <g transform="translate(0 -210)"><g shapeRendering="auto">
         <rect x={10} y={300} width={340} height={140} fill="#7a8494" />
         <rect x={16} y={306} width={328} height={128} fill={home > 0 ? '#f6c890' : '#9ec8ea'} />
         <rect x={16} y={392} width={328} height={42} fill="#8a8e96" />
@@ -134,9 +134,9 @@ export const FlightWorld: React.FC<WorldProps> = ({mode, n, total}) => {
         </g>
         {[96, 180, 264].map((x, i) => <rect key={i} x={x} y={306} width={4} height={128} fill="#7a8494" />)}
       </g>
-      <Flag x={310} y={318} s={0.45} t={t} />
+      <Flag x={310} y={318} s={0.45} t={t} /></g>
       {/* departures board */}
-      <g shapeRendering="auto">
+      <g shapeRendering="auto" transform="translate(0 200)">
         <rect x={20} y={96} width={320} height={192} rx={6} fill="#1a1e2a" stroke="#3a4050" strokeWidth={3} />
         <rect x={20} y={96} width={320} height={28} rx={6} fill="#24324e" />
         <T x={34} y={116} s={15} c="#f9d77a" a="start">✈ DEPARTURES</T>
@@ -159,9 +159,18 @@ export const FlightWorld: React.FC<WorldProps> = ({mode, n, total}) => {
         <T x={316} y={267} s={10} c="#c8d0e0" a="end" w={700}>{fold > 0.5 ? 'CLOSER' : '1,200 MI'}</T>
       </g>
       {/* gate seats */}
-      <Rf x={0} y={440} w={360} h={200} c="#8a909c" />
-      {[0, 1, 2, 3, 4, 5].map((i) => <g key={i} shapeRendering="auto"><rect x={20 + i * 56} y={470} width={44} height={30} rx={6} fill="#2a4a7a" /><rect x={20 + i * 56} y={498} width={44} height={8} fill="#1a2a4a" /></g>)}
-      {mode !== 'snap' && amir(mode === 'apply' ? 'phone' : step >= 1 ? 'dua' : mode === 'lean' ? 'react' : 'idle', 150, 480)}
+      <Rf x={0} y={492} w={360} h={148} c="#8a909c" />
+      {[0, 1, 2, 3, 4, 5].map((i) => <g key={i} shapeRendering="auto"><rect x={20 + i * 56} y={506} width={44} height={30} rx={6} fill="#2a4a7a" /><rect x={20 + i * 56} y={534} width={44} height={8} fill="#1a2a4a" /></g>)}
+      {/* hook: a big boarding pass held up over the board (DELAYED) */}
+      {(mode === 'hook' || mode === 'lean') && <g shapeRendering="auto" transform={`translate(180 ${mode === 'lean' ? 380 + ez(t, 0, 1, 0, 240) : 380}) rotate(${-5 + Math.sin(t * 2) * 1.5})`}>
+        <rect x={-72} y={-44} width={144} height={88} rx={6} fill="#fbf8f0" stroke="#c8c0b0" strokeWidth={2} />
+        <rect x={-72} y={-44} width={144} height={18} rx={6} fill="#3a6ac8" /><T x={-64} y={-31} s={9} c="#ffffff" a="start">BOARDING PASS</T>
+        <T x={-64} y={-6} s={17} c="#1a1a24" a="start">DTW</T><T x={0} y={-7} s={12} c="#3a6ac8">✈</T><T x={64} y={-6} s={17} c="#1a1a24" a="end">ORD</T>
+        <T x={-64} y={10} s={8} c="#6a6a78" w={700} a="start">DEC 23 · GATE B12 · SEAT 14C</T>
+        <line x1={-72} y1={16} x2={72} y2={16} stroke="#c8c0b0" strokeWidth={1.5} strokeDasharray="4 3" />
+        <g transform="translate(0 31) rotate(-6)"><rect x={-40} y={-11} width={80} height={21} rx={3} fill="none" stroke="#d0392b" strokeWidth={3} /><T x={0} y={5} s={13} c="#d0392b">DELAYED</T></g>
+      </g>}
+      {mode !== 'snap' && amir(mode === 'apply' ? 'phone' : step >= 1 ? 'dua' : mode === 'lean' ? 'react' : 'idle', 150, 500)}
       {mode === 'snap' && <Beam t={t} x={180} />}
     </Stage>
   );
