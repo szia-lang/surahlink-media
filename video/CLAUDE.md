@@ -119,6 +119,13 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   at dusk, call rings -> gold rings per line + light column; 17:79). Hisn Ids 2900, 1108, 2667. Narration ~886 credits.
   hookCam is fixed at zoom 2.4 (~150 stage px wide): the frame-0 topic object must fit that width and sit below the title.
 
+- Dec 13 batch 2026-12-13 - 4..6 (configs `src/stories11/duas11.tsx`, worlds `src/stories11/worlds11.tsx`, quiet, 2 US + 1 regular):
+  DuaWedding (wedding this weekend? "barakallahu lak...", Abu Hurayrah, Abu Dawud 2130/Tirmidhi 1091; giant invitation card, banquet
+  hall, gold rings lock over the cake; 2:187), DuaSneeze (sneeze at work? the Muslim "bless you", Bukhari 6224; tissue box + ACHOO!
+  burst, three gold speech bubbles; 1:2), DuaKids (protect your kids, "u'idhukuma bi kalimatillahit-tammah", Ibn Abbas, Bukhari 3371;
+  two beds under a gold dome, dark wisps fade; 113:1). Hisn Ids 101, 948, 2438. Narration ~810 credits.
+  New container note: the azkar dataset is fetched with `npm pack azkar` into the scratchpad (not in git).
+
 - WHAT MAKES A DUA VIDEO WIN (owner, Dec 5): best were DuaDebt ("debt as big as a mountain"), DuaSleep ("before you sleep")
   and DuaKarb ("when things get heavy"). Why: the HOOK VISUAL literally shows the dua's topic, big and on frame 0 (a mountain of
   bills, a bed at night, a cloud ceiling pressing down), so viewers get the context instantly; the title, the visual and the
@@ -196,7 +203,7 @@ Understand what you recite with SuraLink, link in bio.
 
 ## Compositions (ids for `remotion render`)
 AlFil, GogMagog, Ibrahim, Musa, Kursi, Abasa, Duha, Kahf, Yusuf, Nuh, Maryam, Kawthar, Ikhlas, Kursi2,
-Dajjal, Pharaoh, Mulk, Poor, Yunus, PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, Habil, Qarun, Khidr, Cave, Night, Fatiha, Masad, Baqarah, Kafirun, Nasr, Zumar, Sharh, Takathur, Qadr, Cry, ZakariyaDua, Umar, MaryamFact, WestSunrise, Bismillah, FourAyat, Quiz, Texts, FearNot, Hamd, Duas, Quiz2, Texts2, RememberMe, Ant, Hoopoe, SeaSplit, Idols, Zamzam, Salih, Hud, Hundred, FourBirds, Dawud, IsaCradle, Ayyub, Badr, Bilal, Thawr, MusaFire, YusufDream, GardenOwners, Isra, MoonSplitVid, Greatest, Third, Refuge, House, TenAyat, Answered, MulkIntercede, Clouds, SleepSurah, Fath, Grey, DuaForgive, DuaHarm, DuaShaytan, DuaAnxiety, DuaSleep, DuaLeave, DuaDebt, DuaKarb, Letters, Stumble, DuaAnger, DuaRain, DuaFire, DuaSick, DuaCar, DuaWake, DuaWind, DuaEat, DuaFear, DuaMost, DuaExam, DuaParents, DuaThunder, DuaMasjid, DuaFamily, DuaHard, DuaPeople, DuaLoss, DuaFocus, DuaPain, DuaJob, DuaSleepless, DuaMajlis, DuaDoubt, DuaGreenCard, DuaLaidOff, DuaClothes, DuaMoveIn, DuaFlight, DuaAdhan, EndCard, AmirSheet.
+Dajjal, Pharaoh, Mulk, Poor, Yunus, PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, Habil, Qarun, Khidr, Cave, Night, Fatiha, Masad, Baqarah, Kafirun, Nasr, Zumar, Sharh, Takathur, Qadr, Cry, ZakariyaDua, Umar, MaryamFact, WestSunrise, Bismillah, FourAyat, Quiz, Texts, FearNot, Hamd, Duas, Quiz2, Texts2, RememberMe, Ant, Hoopoe, SeaSplit, Idols, Zamzam, Salih, Hud, Hundred, FourBirds, Dawud, IsaCradle, Ayyub, Badr, Bilal, Thawr, MusaFire, YusufDream, GardenOwners, Isra, MoonSplitVid, Greatest, Third, Refuge, House, TenAyat, Answered, MulkIntercede, Clouds, SleepSurah, Fath, Grey, DuaForgive, DuaHarm, DuaShaytan, DuaAnxiety, DuaSleep, DuaLeave, DuaDebt, DuaKarb, Letters, Stumble, DuaAnger, DuaRain, DuaFire, DuaSick, DuaCar, DuaWake, DuaWind, DuaEat, DuaFear, DuaMost, DuaExam, DuaParents, DuaThunder, DuaMasjid, DuaFamily, DuaHard, DuaPeople, DuaLoss, DuaFocus, DuaPain, DuaJob, DuaSleepless, DuaMajlis, DuaDoubt, DuaGreenCard, DuaLaidOff, DuaClothes, DuaMoveIn, DuaFlight, DuaAdhan, DuaWedding, DuaSneeze, DuaKids, EndCard, AmirSheet.
 Khidr and Cave are silent (text-only, sound effects): a cheaper format when credits are low.
 
 ## Scheduling in Meta Business Suite

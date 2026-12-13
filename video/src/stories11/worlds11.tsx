@@ -105,7 +105,7 @@ export const SneezeWorld: React.FC<WorldProps> = ({mode, n, total}) => {
   const burst = mode === 'hook' ? 1 + 0.06 * Math.sin(t * 14) : mode === 'lean' ? Math.max(0, 1 - ez(t, 0, 0.8, 0, 1)) : 0;
   const tissue = Math.sin(t * (mode === 'hook' ? 9 : 2)) * (mode === 'hook' ? 6 : 2);
   return (
-    <Stage cam={loopCam(mode, t, 180, 300)}>
+    <Stage cam={loopCam(mode, t, 180, 272)}>
       <Rf x={0} y={0} w={360} h={640} c="#dfe2e8" />
       <g shapeRendering="auto">
         <rect x={20} y={40} width={320} height={120} fill="#8a96a8" /><rect x={26} y={46} width={308} height={108} fill="#a8c8e4" />
@@ -138,8 +138,8 @@ export const SneezeWorld: React.FC<WorldProps> = ({mode, n, total}) => {
       {/* coworkers: the sneezer (left) and the one who hears it (right) */}
       <Person x={74} y={480} c="#4a6a9a" /><Person x={290} y={480} c="#8a5a6a" veil />
       <Bubble x={92} y={300} w={120} text="Alhamdulillah" o={b[0]} />
-      <Bubble x={268} y={250} w={124} text="Yarhamukallah" o={b[1]} tail="r" />
-      <Bubble x={120} y={196} w={210} text="Yahdikumullahu wa yuslihu balakum" o={b[2]} />
+      <Bubble x={272} y={266} w={124} text="Yarhamukallah" o={b[1]} tail="r" />
+      <Bubble x={134} y={228} w={196} text="Yahdikumullahu wa yuslihu balakum" o={b[2]} />
       {mode !== 'snap' && amir(mode === 'apply' ? 'point' : step >= 1 ? 'idle' : mode === 'lean' ? 'react' : 'idle', 160, 490)}
       {mode === 'snap' && <Beam t={t} x={180} />}
     </Stage>
