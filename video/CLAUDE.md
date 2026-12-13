@@ -112,7 +112,7 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   email, red badge reader -> green, resume; 2:155), DuaClothes (new clothes, Abu Dawud 4020/Tirmidhi 1767; new jacket with price tag;
   7:26). Hisn Ids 887, 2410. Narration ~813 credits. Keep phone ayah ranges short (2-4 words) or the Arabic overflows the phone.
 
-- Dec 12 batch 2026-12-12 - 1..3 (configs `src/stories11/duas10.tsx`, worlds `src/stories11/worlds10.tsx`, quiet, 2 US + 1 regular):
+- Dec 12 batch 2026-12-13 - 1..3 (rendered past midnight; configs `src/stories11/duas10.tsx`, worlds `src/stories11/worlds10.tsx`, quiet, 2 US + 1 regular):
   DuaMoveIn (new apartment? "a'udhu bi kalimatillahit-tammat", Khawlah bint Hakim, Muslim 2708; giant key with APT 4B tag, moving
   boxes, gold dome + dark corners fade; 12:64), DuaFlight (flying home for the holidays? travel dua part, Ibn Umar, Muslim 1342;
   boarding pass DELAYED + departures board, route folds shorter; 2:185), DuaAdhan (right after the adhan, Jabir, Bukhari 614; minaret
