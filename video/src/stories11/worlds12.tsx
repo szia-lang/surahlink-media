@@ -99,7 +99,7 @@ export const VisitWorld: React.FC<WorldProps> = ({mode, n, total}) => {
   const beat = (x: number) => { const p = ((x / 120 + t * 0.8) % 1); return p > 0.42 && p < 0.5 ? (rise > 0.5 ? -10 : -22) * Math.sin(((p - 0.42) / 0.08) * Math.PI) : 0; };
   const pts = Array.from({length: 61}, (_, i) => `${-60 + i * 2},${beat(i * 2)}`).join(' ');
   return (
-    <Stage cam={loopCam(mode, t, 180, 280)}>
+    <Stage cam={loopCam(mode, t, 180, 236)}>
       <Rf x={0} y={0} w={360} h={640} c="#dfe8ea" />
       <g shapeRendering="auto">
         <rect x={232} y={60} width={110} height={120} fill="#8a9aa4" />
@@ -152,7 +152,7 @@ export const WuduWorld: React.FC<WorldProps> = ({mode, n, total}) => {
   const open = fadeIn(mode, step, 3, t);
   const gateO = (i: number) => (i < 4 ? g1 : g2);
   return (
-    <Stage cam={loopCam(mode, t, 180, 300)}>
+    <Stage cam={loopCam(mode, t, 180, 250)}>
       <Bands c={['#2a3a5a', '#3a4a6a', '#5a6a8a', '#8a8aa0', '#c8a890']} />
       {/* masjid wall with the eight gates */}
       <Rf x={0} y={150} w={360} h={330} c="#e8dcc4" />
