@@ -96,6 +96,7 @@ import {DuaSleepless, DuaMajlis, DuaDoubt, sleepless as dSleepless, majlis as dM
 import {DuaGreenCard, DuaLaidOff, DuaClothes, greencard as dGreenCard, laidoff as dLaidOff, clothes as dClothes} from './stories11/duas9';
 import {DuaMoveIn, DuaFlight, DuaAdhan, movein as dMoveIn, flight as dFlight, adhan as dAdhan} from './stories11/duas10';
 import {DuaWedding, DuaSneeze, DuaKids, wedding as dWedding, sneeze as dSneeze, kids as dKids} from './stories11/duas11';
+import {DuaThanks, DuaVisit, DuaWudu, thanks as dThanks, visit as dVisit, wudu as dWudu} from './stories11/duas12';
 import {PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, HOOK_DURATIONS} from './hooks/HookTests';
 
 // 1080x1920 = vertical format for Reels / TikTok / Shorts
@@ -231,6 +232,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="DuaWedding" component={DuaWedding} durationInFrames={Math.round(dWedding.duration * 60)} fps={60} width={1080} height={1920} />
     <Composition id="DuaSneeze" component={DuaSneeze} durationInFrames={Math.round(dSneeze.duration * 60)} fps={60} width={1080} height={1920} />
     <Composition id="DuaKids" component={DuaKids} durationInFrames={Math.round(dKids.duration * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="DuaThanks" component={DuaThanks} durationInFrames={Math.round(dThanks.duration * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="DuaVisit" component={DuaVisit} durationInFrames={Math.round(dVisit.duration * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="DuaWudu" component={DuaWudu} durationInFrames={Math.round(dWudu.duration * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusA" component={YunusA} durationInFrames={Math.round(HOOK_DURATIONS.YunusA * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusB" component={YunusB} durationInFrames={Math.round(HOOK_DURATIONS.YunusB * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusC" component={YunusC} durationInFrames={Math.round(HOOK_DURATIONS.YunusC * 60)} fps={60} width={1080} height={1920} />
