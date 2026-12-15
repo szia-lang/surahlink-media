@@ -133,6 +133,22 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   gates light per line; 2:222). Hisn Ids 2361, 2993 + the after-wudu category (match by category + text: Ids repeat across dicts).
   Narration ~837 credits.
 
+- MORE VISUALS + TRIPLE HOOK (owner, Dec 15). Best video so far: DuaPain ("when your body hurts", Dec 9). Owner wants a LOT more
+  visuals from now on, and gave two references: the playbook PDF again (same 8 beats, respect rules) and "Hook Method.zip" in Drive
+  (a screen recording of kallawaymarketing's "Triple Hook Method": Context -> Lean -> Snapback; download with curl from
+  drive.usercontent.google.com since the Drive connector caps at 10 MB).
+  The method: (1) CONTEXT at once: say it, SHOW it and WRITE it, all three aligned in the first line; every second of delayed
+  context raises the skip rate. (2) LEAN: open a curiosity loop toward one thing (show proof / show something surprising).
+  (3) SNAPBACK: turn the other way. In his video almost every phrase gets its own visual (cutaway, diagram, insert, zoom).
+  Why DuaPain won: a body the viewer recognises in pain, red throbbing on frame 0, a physical action they can copy right now
+  (hand on the pain), and the same image healing line by line.
+  Rules from now on:
+  - A NEW VISUAL EVERY ~2 s, tied to the phrase being spoken (insert, cutaway, zoom to a detail, object reacting); no beat sits on
+    a static wide shot. Lean: each pain is SHOWN as its own quick insert (not just a chip). Proof: empty scene but with moving detail
+    (camera push, light, the topic object). Apply: show the action being done (hand placement, the moment, the place).
+  - Pick topics with a visible physical state that changes (pain -> calm, mess -> order), ideally one the viewer can act on.
+  - Respect rules unchanged: no Prophet/companions/narrators/angels, no faces, Shaytan only as embers, sources on screen.
+
 - WHAT MAKES A DUA VIDEO WIN (owner, Dec 5): best were DuaDebt ("debt as big as a mountain"), DuaSleep ("before you sleep")
   and DuaKarb ("when things get heavy"). Why: the HOOK VISUAL literally shows the dua's topic, big and on frame 0 (a mountain of
   bills, a bed at night, a cloud ceiling pressing down), so viewers get the context instantly; the title, the visual and the
