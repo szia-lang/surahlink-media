@@ -9,13 +9,13 @@ import {hookCam} from './worlds4';
 // and each video also gets timed cutaway inserts (DuaConfig.inserts) so a new visual lands every ~2 s on the phrase being spoken.
 // Inserts keep their subject in the middle band (stage y ~240-420): cards sit at the top, chips from stage y ~390 down.
 // No faces, no prophets/companions/narrators: inserts are objects, places and faceless silhouettes only.
-const stepOf = (mode: WorldProps['mode'], n: number, total: number) => (mode === 'teach' ? n : mode === 'apply' ? total : 0);
-const loopCam = (mode: WorldProps['mode'], t: number, fx: number, fy: number, wy = 400) => (mode === 'hook' ? hookCam(t, fx, fy, 180, wy) : cam(ez(t, 0, 4, 1.04, 1.14), 180, wy));
-const fadeIn = (mode: WorldProps['mode'], step: number, k: number, t: number) => (step >= k ? (step === k && mode === 'teach' ? ez(t, 0, 1.2, 0, 1) : 1) : 0);
-const T: React.FC<{x: number; y: number; s: number; c: string; w?: number; a?: 'start' | 'middle' | 'end'; o?: number; children: React.ReactNode}> = ({x, y, s, c, w = 900, a = 'middle', o = 1, children}) => (
+export const stepOf = (mode: WorldProps['mode'], n: number, total: number) => (mode === 'teach' ? n : mode === 'apply' ? total : 0);
+export const loopCam = (mode: WorldProps['mode'], t: number, fx: number, fy: number, wy = 400) => (mode === 'hook' ? hookCam(t, fx, fy, 180, wy) : cam(ez(t, 0, 4, 1.04, 1.14), 180, wy));
+export const fadeIn = (mode: WorldProps['mode'], step: number, k: number, t: number) => (step >= k ? (step === k && mode === 'teach' ? ez(t, 0, 1.2, 0, 1) : 1) : 0);
+export const T: React.FC<{x: number; y: number; s: number; c: string; w?: number; a?: 'start' | 'middle' | 'end'; o?: number; children: React.ReactNode}> = ({x, y, s, c, w = 900, a = 'middle', o = 1, children}) => (
   <text x={x} y={y} textAnchor={a} fontSize={s} fontWeight={w} fill={c} opacity={o} fontFamily="'Nunito', 'Helvetica Neue', Arial, sans-serif">{children}</text>
 );
-const Flag: React.FC<{x: number; y: number; s?: number; t: number}> = ({x, y, s = 1, t}) => (
+export const Flag: React.FC<{x: number; y: number; s?: number; t: number}> = ({x, y, s = 1, t}) => (
   <g shapeRendering="auto" transform={`translate(${x} ${y}) scale(${s})`}>
     <rect x={-2} y={0} width={3} height={60} fill="#c8c8c8" />
     <g transform={`skewY(${Math.sin(t * 2) * 3})`}>
@@ -25,19 +25,19 @@ const Flag: React.FC<{x: number; y: number; s?: number; t: number}> = ({x, y, s 
   </g>
 );
 // faceless figure (no facial features, ever)
-const Person: React.FC<{x: number; y: number; s?: number; c: string; head?: string; tilt?: number}> = ({x, y, s = 1, c, head = '#c99a6e', tilt = 0}) => (
+export const Person: React.FC<{x: number; y: number; s?: number; c: string; head?: string; tilt?: number}> = ({x, y, s = 1, c, head = '#c99a6e', tilt = 0}) => (
   <g shapeRendering="auto" transform={`translate(${x} ${y}) scale(${s}) rotate(${tilt})`}>
     <rect x={-12} y={-30} width={24} height={34} rx={6} fill={c} />
     <circle cx={0} cy={-40} r={10} fill={head} />
   </g>
 );
-const Glow: React.FC<{x: number; y: number; r: number; c: string; o: number}> = ({x, y, r, c, o}) => (
+export const Glow: React.FC<{x: number; y: number; r: number; c: string; o: number}> = ({x, y, r, c, o}) => (
   <g shapeRendering="auto"><circle cx={x} cy={y} r={r} fill={c} opacity={o * 0.18} /><circle cx={x} cy={y} r={r * 0.6} fill={c} opacity={o * 0.25} /><circle cx={x} cy={y} r={r * 0.3} fill={c} opacity={o * 0.4} /></g>
 );
-const Sparks: React.FC<{t: number; x: number; y: number; w: number; n?: number; c?: string; o?: number; seed: string}> = ({t, x, y, w, n = 16, c = '#fff1b0', o = 1, seed}) => (
+export const Sparks: React.FC<{t: number; x: number; y: number; w: number; n?: number; c?: string; o?: number; seed: string}> = ({t, x, y, w, n = 16, c = '#fff1b0', o = 1, seed}) => (
   <>{Array.from({length: n}, (_, i) => { const life = (t * 0.4 + random(seed + i)) % 1; return <Rf key={i} x={x + random(seed + 'x' + i) * w} y={y - life * 160} w={2} h={2} c={c} o={(1 - life) * o} />; })}</>
 );
-const Still: React.FC<{z?: number; fx?: number; fy?: number; children: React.ReactNode}> = ({z = 1, fx = 180, fy = 320, children}) => {
+export const Still: React.FC<{z?: number; fx?: number; fy?: number; children: React.ReactNode}> = ({z = 1, fx = 180, fy = 320, children}) => {
   const t = useT();
   return <Stage cam={cam(z * ez(t, 0, 3, 1, 1.08), fx, fy)}>{children}</Stage>;
 };

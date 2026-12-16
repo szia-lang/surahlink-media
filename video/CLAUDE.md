@@ -160,6 +160,14 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   hand mill, tasbih, count-up inserts; 78:9). Hisn Ids 3711, 1599, 747. Narration ~1,126 credits (mall/tired ran ~55 s).
   hookCam frame 0: objects above ~stage fy-40 sit under the title (Mall needed focus fy 200 so the "50% OFF" sign clears it).
 
+- Dec 16 batch 2 2026-12-16 - 4..6 (configs `src/stories11/duas14.tsx`, worlds + inserts `src/stories11/worlds14.tsx`, quiet,
+  more visuals, 2 US + 1 regular; worlds13 helpers are exported and reused): DuaRestroom (using a public restroom? Bismillah +
+  "a'udhu bika minal-khubuthi wal-khaba'ith" + ghufranak, Anas, Bukhari 142; hallway RESTROOMS sign, embers by the door, gold veil/
+  dome, door opens; 9:108), DuaCarStart (car won't start? don't curse, say Bismillah, Abu Dawud 4982 "like a house / like a fly":
+  snowy driveway, ember house swells then shrinks to a speck, sunrise + headlights; 2:286), DuaBedtime ("1 SUNNAH": cup, blow,
+  recite Ikhlas/Falaq/Nas, wipe x3, Aisha, Bukhari 5017; cupped glowing hands in a dark bedroom, 3 rings light per line; 39:42).
+  Hisn Ids 3703 + 3740, 2728; 112:1/113:1/114:1 Arabic from ayat.json. Narration ~985 credits.
+
 - WHAT MAKES A DUA VIDEO WIN (owner, Dec 5): best were DuaDebt ("debt as big as a mountain"), DuaSleep ("before you sleep")
   and DuaKarb ("when things get heavy"). Why: the HOOK VISUAL literally shows the dua's topic, big and on frame 0 (a mountain of
   bills, a bed at night, a cloud ceiling pressing down), so viewers get the context instantly; the title, the visual and the
@@ -237,7 +245,7 @@ Understand what you recite with SuraLink, link in bio.
 
 ## Compositions (ids for `remotion render`)
 AlFil, GogMagog, Ibrahim, Musa, Kursi, Abasa, Duha, Kahf, Yusuf, Nuh, Maryam, Kawthar, Ikhlas, Kursi2,
-Dajjal, Pharaoh, Mulk, Poor, Yunus, PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, Habil, Qarun, Khidr, Cave, Night, Fatiha, Masad, Baqarah, Kafirun, Nasr, Zumar, Sharh, Takathur, Qadr, Cry, ZakariyaDua, Umar, MaryamFact, WestSunrise, Bismillah, FourAyat, Quiz, Texts, FearNot, Hamd, Duas, Quiz2, Texts2, RememberMe, Ant, Hoopoe, SeaSplit, Idols, Zamzam, Salih, Hud, Hundred, FourBirds, Dawud, IsaCradle, Ayyub, Badr, Bilal, Thawr, MusaFire, YusufDream, GardenOwners, Isra, MoonSplitVid, Greatest, Third, Refuge, House, TenAyat, Answered, MulkIntercede, Clouds, SleepSurah, Fath, Grey, DuaForgive, DuaHarm, DuaShaytan, DuaAnxiety, DuaSleep, DuaLeave, DuaDebt, DuaKarb, Letters, Stumble, DuaAnger, DuaRain, DuaFire, DuaSick, DuaCar, DuaWake, DuaWind, DuaEat, DuaFear, DuaMost, DuaExam, DuaParents, DuaThunder, DuaMasjid, DuaFamily, DuaHard, DuaPeople, DuaLoss, DuaFocus, DuaPain, DuaJob, DuaSleepless, DuaMajlis, DuaDoubt, DuaGreenCard, DuaLaidOff, DuaClothes, DuaMoveIn, DuaFlight, DuaAdhan, DuaWedding, DuaSneeze, DuaKids, DuaThanks, DuaVisit, DuaWudu, DuaCrash, DuaMall, DuaTired, EndCard, AmirSheet.
+Dajjal, Pharaoh, Mulk, Poor, Yunus, PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, Habil, Qarun, Khidr, Cave, Night, Fatiha, Masad, Baqarah, Kafirun, Nasr, Zumar, Sharh, Takathur, Qadr, Cry, ZakariyaDua, Umar, MaryamFact, WestSunrise, Bismillah, FourAyat, Quiz, Texts, FearNot, Hamd, Duas, Quiz2, Texts2, RememberMe, Ant, Hoopoe, SeaSplit, Idols, Zamzam, Salih, Hud, Hundred, FourBirds, Dawud, IsaCradle, Ayyub, Badr, Bilal, Thawr, MusaFire, YusufDream, GardenOwners, Isra, MoonSplitVid, Greatest, Third, Refuge, House, TenAyat, Answered, MulkIntercede, Clouds, SleepSurah, Fath, Grey, DuaForgive, DuaHarm, DuaShaytan, DuaAnxiety, DuaSleep, DuaLeave, DuaDebt, DuaKarb, Letters, Stumble, DuaAnger, DuaRain, DuaFire, DuaSick, DuaCar, DuaWake, DuaWind, DuaEat, DuaFear, DuaMost, DuaExam, DuaParents, DuaThunder, DuaMasjid, DuaFamily, DuaHard, DuaPeople, DuaLoss, DuaFocus, DuaPain, DuaJob, DuaSleepless, DuaMajlis, DuaDoubt, DuaGreenCard, DuaLaidOff, DuaClothes, DuaMoveIn, DuaFlight, DuaAdhan, DuaWedding, DuaSneeze, DuaKids, DuaThanks, DuaVisit, DuaWudu, DuaCrash, DuaMall, DuaTired, DuaRestroom, DuaCarStart, DuaBedtime, EndCard, AmirSheet.
 Khidr and Cave are silent (text-only, sound effects): a cheaper format when credits are low.
 
 ## Scheduling in Meta Business Suite
