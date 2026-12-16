@@ -262,7 +262,7 @@ export const MallWorld: React.FC<WorldProps> = ({mode, n, total}) => {
   const board = mode === 'snap' ? ez(t, 1.5, 2.2, 0, 1) : mode === 'teach' || mode === 'apply' ? 1 : 0;
   const open = mode === 'lean' ? 0.5 + 0.5 * Math.sin(t * 2) : mode === 'apply' ? 1 : step > 0 ? 0.6 : 0;
   return (
-    <Stage cam={loopCam(mode, t, 180, 300, 380)}>
+    <Stage cam={loopCam(mode, t, 180, 200, 345)}>
       <Bands c={['#6a8ac0', '#86a2d0', '#a4bade', '#c4d2ea', '#dfe6f2']} />
       <g shapeRendering="auto">
         <rect x={10} y={180} width={340} height={260} fill="#d8d2c4" /><rect x={10} y={170} width={340} height={16} fill="#9a8e7a" />
@@ -287,11 +287,11 @@ export const MallWorld: React.FC<WorldProps> = ({mode, n, total}) => {
       {mode === 'lean' && Array.from({length: 6}, (_, i) => { const x = ((random('sh' + i) * 360 + t * (40 + i * 10)) % 420) - 30; return <Person key={i} x={x} y={470 + (i % 3) * 18} s={1.3} c={['#4a6a8a', '#8a4a5a', '#5a7a4a', '#7a6a4a'][i % 4]} />; })}
       {mode === 'apply' && <><Person x={180} y={490} s={1.6} c="#2f6a4a" /><Sparks t={t} x={130} y={470} w={100} seed="ap" /></>}
       {board > 0 && <g opacity={board}>
-        <g shapeRendering="auto"><rect x={70} y={92} width={220} height={68} rx={8} fill="#0e1a14" stroke="#d4a73a" strokeWidth={4} /></g>
-        <T x={180} y={112} s={12} c="#d4a73a">GOOD DEEDS</T>
-        <T x={180} y={148} s={32} c="#f9d77a">{fmt(k * 1000000)}</T>
+        <g shapeRendering="auto"><rect x={98} y={300} width={164} height={62} rx={8} fill="#0e1a14" stroke="#d4a73a" strokeWidth={4} /></g>
+        <T x={180} y={318} s={11} c="#d4a73a">GOOD DEEDS</T>
+        <T x={180} y={350} s={28} c="#f9d77a">{fmt(k * 1000000)}</T>
       </g>}
-      {step >= total && <Sparks t={t} x={70} y={170} w={220} n={20} seed="bd" />}
+      {step >= total && <Sparks t={t} x={98} y={300} w={164} n={20} seed="bd" />}
       {mode === 'snap' && <Beam t={t} />}
     </Stage>
   );
@@ -421,11 +421,9 @@ export const TiredWorld: React.FC<WorldProps> = ({mode, n, total}) => {
       {Array.from({length: mode === 'lean' ? 3 + Math.min(4, Math.floor(t * 1.5)) : 4}, (_, i) => <g key={i} shapeRendering="auto" transform={`translate(${52 + (i % 4) * 16} ${414 - Math.floor(i / 4) * 16})`}><rect x={-6} y={-14} width={12} height={14} fill="#f2f2ee" /><rect x={-6} y={-14} width={12} height={4} fill="#8a5a3a" /></g>)}
       {mode !== 'snap' && (lying
         ? <g shapeRendering="auto"><rect x={170} y={372} width={130} height={26} rx={12} fill="#7a8ab0" /><circle cx={296} cy={372} r={11} fill="#c99a6e" /></g>
-        : <Person x={200} y={400} s={1.6} c="#4a5a7a" tilt={tilt} />)}
+        : <Person x={292} y={400} s={1.6} c="#4a5a7a" tilt={tilt} />)}
       <Battery x={180} y={290} level={lvl} t={t} s={mode === 'hook' ? 0.95 : 1} />
-      {step >= 1 && <T x={110} y={360} s={16} c="#f9d77a" o={fadeIn(mode, step, 1, t)}>33</T>}
-      {step >= 2 && <T x={180} y={360} s={16} c="#f9d77a" o={fadeIn(mode, step, 2, t)}>33</T>}
-      {step >= 3 && <T x={250} y={360} s={16} c="#f9d77a" o={fadeIn(mode, step, 3, t)}>34</T>}
+      {step >= 1 && <T x={180} y={378} s={16} c="#f9d77a">{['33', '33', '34'].slice(0, Math.min(step, 3)).join('  ·  ')}</T>}
       {lvl >= 0.99 && <Sparks t={t} x={110} y={280} w={140} seed="tb" />}
       {mode === 'snap' && <Beam t={t} />}
     </Stage>

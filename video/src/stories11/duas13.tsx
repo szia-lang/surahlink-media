@@ -35,7 +35,7 @@ export const crash: DuaConfig = {
 };
 export const mall: DuaConfig = {
   audio: 'audio/dua-mall.mp3', duration: 55.75, World: MallWorld, quiet: true,
-  title: <DuaTitle lines={[['WALKING INTO', W], ['THE MALL?', G]]} sub="SAY THIS FOR 1,000,000 GOOD DEEDS" />,
+  title: <DuaTitle lines={[['WALKING INTO', W], ['THE MALL?', G]]} sub="FOR 1,000,000 GOOD DEEDS" />,
   hookEnd: 4.9, leanEnd: 11.9, snapEnd: 17.8, proofEnd: 28.5, applyStart: 46.78, ctaStart: 50.75, endCardStart: 52.2, loopStart: 54.3,
   pains: [[5.04, 'THE SALES'], [6.0, 'THE CROWDS'], [6.96, 'THE NOISE'], [8.24, '"WHAT DO I BUY?"']], snapStamp: [16.5, 'THE MARKETPLACE'],
   endStamp: [49.4, 'UNDER 10 SECONDS'],

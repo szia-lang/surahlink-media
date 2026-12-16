@@ -149,6 +149,17 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   - Pick topics with a visible physical state that changes (pain -> calm, mess -> order), ideally one the viewer can act on.
   - Respect rules unchanged: no Prophet/companions/narrators/angels, no faces, Shaytan only as embers, sources on screen.
 
+- Dec 16 batch 2026-12-16 - 1..3, FIRST MORE-VISUALS BATCH (configs `src/stories11/duas13.tsx`, worlds + inserts
+  `src/stories11/worlds13.tsx`, quiet, 2 US + 1 regular). New `inserts: [start, end, scene][]` in DuaConfig: timed full-screen
+  cutaways (punch-in + flash via `Cut` in playbook.tsx) under the text overlays, one per spoken phrase (8-13 per video); lean chips
+  drop to top 1400 when a video has inserts so the cutaway subject stays visible. Keep insert subjects in stage y ~240-420.
+  DuaCrash (crash on the highway? dua on seeing someone afflicted, Abu Hurayrah, Tirmidhi 3432; car tipped on its side, police
+  strobes, I-95 sign; gold dome over the viewer's car; "say it quietly"; 9:51), DuaMall (walking into the mall? market dua, Umar,
+  Tirmidhi 3428, a million good deeds; mall doors + SALE banners, GOOD DEEDS board counts to 1,000,000 by line; 62:10), DuaTired
+  ("1 DHIKR": too tired? 33/33/34 before sleep, Ali, Bukhari 3705, "better than a servant"; battery at 3% fills a third per line;
+  hand mill, tasbih, count-up inserts; 78:9). Hisn Ids 3711, 1599, 747. Narration ~1,126 credits (mall/tired ran ~55 s).
+  hookCam frame 0: objects above ~stage fy-40 sit under the title (Mall needed focus fy 200 so the "50% OFF" sign clears it).
+
 - WHAT MAKES A DUA VIDEO WIN (owner, Dec 5): best were DuaDebt ("debt as big as a mountain"), DuaSleep ("before you sleep")
   and DuaKarb ("when things get heavy"). Why: the HOOK VISUAL literally shows the dua's topic, big and on frame 0 (a mountain of
   bills, a bed at night, a cloud ceiling pressing down), so viewers get the context instantly; the title, the visual and the
@@ -226,7 +237,7 @@ Understand what you recite with SuraLink, link in bio.
 
 ## Compositions (ids for `remotion render`)
 AlFil, GogMagog, Ibrahim, Musa, Kursi, Abasa, Duha, Kahf, Yusuf, Nuh, Maryam, Kawthar, Ikhlas, Kursi2,
-Dajjal, Pharaoh, Mulk, Poor, Yunus, PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, Habil, Qarun, Khidr, Cave, Night, Fatiha, Masad, Baqarah, Kafirun, Nasr, Zumar, Sharh, Takathur, Qadr, Cry, ZakariyaDua, Umar, MaryamFact, WestSunrise, Bismillah, FourAyat, Quiz, Texts, FearNot, Hamd, Duas, Quiz2, Texts2, RememberMe, Ant, Hoopoe, SeaSplit, Idols, Zamzam, Salih, Hud, Hundred, FourBirds, Dawud, IsaCradle, Ayyub, Badr, Bilal, Thawr, MusaFire, YusufDream, GardenOwners, Isra, MoonSplitVid, Greatest, Third, Refuge, House, TenAyat, Answered, MulkIntercede, Clouds, SleepSurah, Fath, Grey, DuaForgive, DuaHarm, DuaShaytan, DuaAnxiety, DuaSleep, DuaLeave, DuaDebt, DuaKarb, Letters, Stumble, DuaAnger, DuaRain, DuaFire, DuaSick, DuaCar, DuaWake, DuaWind, DuaEat, DuaFear, DuaMost, DuaExam, DuaParents, DuaThunder, DuaMasjid, DuaFamily, DuaHard, DuaPeople, DuaLoss, DuaFocus, DuaPain, DuaJob, DuaSleepless, DuaMajlis, DuaDoubt, DuaGreenCard, DuaLaidOff, DuaClothes, DuaMoveIn, DuaFlight, DuaAdhan, DuaWedding, DuaSneeze, DuaKids, DuaThanks, DuaVisit, DuaWudu, EndCard, AmirSheet.
+Dajjal, Pharaoh, Mulk, Poor, Yunus, PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, Habil, Qarun, Khidr, Cave, Night, Fatiha, Masad, Baqarah, Kafirun, Nasr, Zumar, Sharh, Takathur, Qadr, Cry, ZakariyaDua, Umar, MaryamFact, WestSunrise, Bismillah, FourAyat, Quiz, Texts, FearNot, Hamd, Duas, Quiz2, Texts2, RememberMe, Ant, Hoopoe, SeaSplit, Idols, Zamzam, Salih, Hud, Hundred, FourBirds, Dawud, IsaCradle, Ayyub, Badr, Bilal, Thawr, MusaFire, YusufDream, GardenOwners, Isra, MoonSplitVid, Greatest, Third, Refuge, House, TenAyat, Answered, MulkIntercede, Clouds, SleepSurah, Fath, Grey, DuaForgive, DuaHarm, DuaShaytan, DuaAnxiety, DuaSleep, DuaLeave, DuaDebt, DuaKarb, Letters, Stumble, DuaAnger, DuaRain, DuaFire, DuaSick, DuaCar, DuaWake, DuaWind, DuaEat, DuaFear, DuaMost, DuaExam, DuaParents, DuaThunder, DuaMasjid, DuaFamily, DuaHard, DuaPeople, DuaLoss, DuaFocus, DuaPain, DuaJob, DuaSleepless, DuaMajlis, DuaDoubt, DuaGreenCard, DuaLaidOff, DuaClothes, DuaMoveIn, DuaFlight, DuaAdhan, DuaWedding, DuaSneeze, DuaKids, DuaThanks, DuaVisit, DuaWudu, DuaCrash, DuaMall, DuaTired, EndCard, AmirSheet.
 Khidr and Cave are silent (text-only, sound effects): a cheaper format when credits are low.
 
 ## Scheduling in Meta Business Suite
