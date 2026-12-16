@@ -148,6 +148,20 @@ export type DuaConfig = {
   phone: {refKey: keyof typeof ayat; range: [number, number]; tr: string; label: string};
   sfx?: Cue[];
   quiet?: boolean; // owner, Dec 10: no sfx at all (narration only); c.sfx still applies if given
+  // owner, Dec 15 (more visuals): timed full-screen cutaways [start, end, scene] over the world, under the text overlays,
+  // so a new visual lands every ~2 s on the phrase being spoken. Each one punches in (scale 1.12 -> 1) with a short flash.
+  inserts?: [number, number, React.ReactNode][];
+};
+// a cutaway: quick punch-in + flash
+export const Cut: React.FC<{children: React.ReactNode}> = ({children}) => {
+  const t = useSec();
+  const k = ez(t, 0, 0.22, 1.12, 1);
+  return (
+    <AbsoluteFill style={{background: '#000'}}>
+      <AbsoluteFill style={{transform: `scale(${k})`}}>{children}</AbsoluteFill>
+      <AbsoluteFill style={{background: '#fff', opacity: ez(t, 0, 0.12, 0.35, 0), pointerEvents: 'none'}} />
+    </AbsoluteFill>
+  );
 };
 export const DuaVideo: React.FC<{c: DuaConfig}> = ({c}) => {
   const total = c.lines.length;
@@ -176,6 +190,7 @@ export const DuaVideo: React.FC<{c: DuaConfig}> = ({c}) => {
       {seg(c.endCardStart, c.loopStart, <EndCard {...endCardDefaults} />, 'w7')}
       {/* loop: the exact first frame (world + title) so the video replays straight into the hook */}
       {seg(c.loopStart, c.duration, <Freeze frame={0}><AbsoluteFill><W mode="hook" n={total} total={total} />{c.title}</AbsoluteFill></Freeze>, 'w8')}
+      {(c.inserts ?? []).map(([a, b, el], i) => seg(a, b, <Cut>{el}</Cut>, 'in' + i))}
       {seg(0, c.hookEnd, c.title, 'o0')}
       {seg(c.hookEnd, c.leanEnd, <Chips items={c.pains.map(([t, s]) => [t - c.hookEnd, s])} />, 'o1')}
       {seg(c.snapStamp[0], c.snapEnd, <Stamp text={c.snapStamp[1]} />, 'o2')}

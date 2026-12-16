@@ -97,6 +97,7 @@ import {DuaGreenCard, DuaLaidOff, DuaClothes, greencard as dGreenCard, laidoff a
 import {DuaMoveIn, DuaFlight, DuaAdhan, movein as dMoveIn, flight as dFlight, adhan as dAdhan} from './stories11/duas10';
 import {DuaWedding, DuaSneeze, DuaKids, wedding as dWedding, sneeze as dSneeze, kids as dKids} from './stories11/duas11';
 import {DuaThanks, DuaVisit, DuaWudu, thanks as dThanks, visit as dVisit, wudu as dWudu} from './stories11/duas12';
+import {DuaCrash, DuaMall, DuaTired, crash as dCrash, mall as dMall, tired as dTired} from './stories11/duas13';
 import {PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, HOOK_DURATIONS} from './hooks/HookTests';
 
 // 1080x1920 = vertical format for Reels / TikTok / Shorts
@@ -235,6 +236,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="DuaThanks" component={DuaThanks} durationInFrames={Math.round(dThanks.duration * 60)} fps={60} width={1080} height={1920} />
     <Composition id="DuaVisit" component={DuaVisit} durationInFrames={Math.round(dVisit.duration * 60)} fps={60} width={1080} height={1920} />
     <Composition id="DuaWudu" component={DuaWudu} durationInFrames={Math.round(dWudu.duration * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="DuaCrash" component={DuaCrash} durationInFrames={Math.round(dCrash.duration * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="DuaMall" component={DuaMall} durationInFrames={Math.round(dMall.duration * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="DuaTired" component={DuaTired} durationInFrames={Math.round(dTired.duration * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusA" component={YunusA} durationInFrames={Math.round(HOOK_DURATIONS.YunusA * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusB" component={YunusB} durationInFrames={Math.round(HOOK_DURATIONS.YunusB * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusC" component={YunusC} durationInFrames={Math.round(HOOK_DURATIONS.YunusC * 60)} fps={60} width={1080} height={1920} />
