@@ -192,7 +192,7 @@ export const DuaVideo: React.FC<{c: DuaConfig}> = ({c}) => {
       {seg(c.loopStart, c.duration, <Freeze frame={0}><AbsoluteFill><W mode="hook" n={total} total={total} />{c.title}</AbsoluteFill></Freeze>, 'w8')}
       {(c.inserts ?? []).map(([a, b, el], i) => seg(a, b, <Cut>{el}</Cut>, 'in' + i))}
       {seg(0, c.hookEnd, c.title, 'o0')}
-      {seg(c.hookEnd, c.leanEnd, <Chips items={c.pains.map(([t, s]) => [t - c.hookEnd, s])} />, 'o1')}
+      {seg(c.hookEnd, c.leanEnd, <Chips items={c.pains.map(([t, s]) => [t - c.hookEnd, s])} top={c.inserts ? 1400 : 1180} />, 'o1')}
       {seg(c.snapStamp[0], c.snapEnd, <Stamp text={c.snapStamp[1]} />, 'o2')}
       {seg(c.snapEnd, c.proofEnd, <HadithCard source={c.proof.source} text={c.proof.text} gold={c.proof.gold} size={c.proof.size ?? 48} />, 'o3')}
       {seg(c.lineByLineAt, c.lines[0].start, <BigLabel text="Line by line." />, 'o4')}

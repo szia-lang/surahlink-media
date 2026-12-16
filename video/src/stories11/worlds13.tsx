@@ -160,13 +160,13 @@ export const CrashBrakes: React.FC = () => {
   return (
     <Still fy={320}>
       <Bands c={['#0a0e1c', '#0e1426', '#141b32', '#1a2340', '#23252c']} />
-      {Array.from({length: 9}, (_, i) => { const r = Math.floor(i / 3), c = i % 3; const s = 0.5 + r * 0.25; return <g key={i} shapeRendering="auto" transform={`translate(${70 + c * 110} ${150 + r * 70}) scale(${s})`}><rect x={-40} y={-20} width={80} height={36} rx={8} fill="#2a2e3a" /><rect x={-36} y={-12} width={16} height={8} fill="#ff2a2a" /><rect x={20} y={-12} width={16} height={8} fill="#ff2a2a" /><Glow x={-28} y={-8} r={18} c="#ff2a2a" o={0.8} /><Glow x={28} y={-8} r={18} c="#ff2a2a" o={0.8} /></g>; })}
-      <g shapeRendering="auto" transform="translate(180 420)">
+      {Array.from({length: 9}, (_, i) => { const r = Math.floor(i / 3), c = i % 3; const s = 0.5 + r * 0.25; return <g key={i} shapeRendering="auto" transform={`translate(${70 + c * 110} ${110 + r * 62}) scale(${s})`}><rect x={-40} y={-20} width={80} height={36} rx={8} fill="#2a2e3a" /><rect x={-36} y={-12} width={16} height={8} fill="#ff2a2a" /><rect x={20} y={-12} width={16} height={8} fill="#ff2a2a" /><Glow x={-28} y={-8} r={18} c="#ff2a2a" o={0.8} /><Glow x={28} y={-8} r={18} c="#ff2a2a" o={0.8} /></g>; })}
+      <g shapeRendering="auto" transform="translate(180 370)">
         <circle r={86} fill="#0c0e14" stroke="#8a8e98" strokeWidth={4} />
         {Array.from({length: 9}, (_, i) => <rect key={i} x={-2} y={-80} width={4} height={12} fill="#cfd3da" transform={`rotate(${-120 + i * 30})`} />)}
         <rect x={-3} y={-70} width={6} height={70} fill="#ff4a2a" transform={`rotate(${ang})`} /><circle r={8} fill="#cfd3da" />
       </g>
-      <T x={180} y={470} s={34} c="#ffffff">{v}</T><T x={180} y={488} s={12} c="#8a8e98">MPH</T>
+      <T x={180} y={420} s={34} c="#ffffff">{v}</T><T x={180} y={438} s={12} c="#8a8e98">MPH</T>
     </Still>
   );
 };
