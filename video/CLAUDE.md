@@ -198,6 +198,14 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   "yazunnun" removed; Id 1443 lacks vowels on qaf/hamza/alif (added) and has tatweel (removed). Narration ~1,015 credits.
   DuaTitle subs over ~28 characters wrap to two lines and hit the frame-0 object: keep subs short.
 
+- CINE LOOK (owner, Dec 22: "more shadows, more contrast, better lighting, much nicer"): 5 s preview sent, `CinePreview` in
+  `src/cine/` (WAITING for the owner's verdict before using it for full videos). Real 3D sets in three.js instead of flat SVG:
+  `engine.tsx` (`Shot3D` + `build()` returning scene/camera/update(t); HDR, bloom, ACES exposure, film grade), `kit.ts` (faceless
+  limbs, bills, house, briefcase, clock, phone, spot/gobo lights, dust), `preview.tsx` (bedroom, desk, phone call shots).
+  Light recipe: one warm key + cold moonlight through a blinds gobo + cold rim, low fill, env ~0.06. Whites blow out fast: key ~17.
+  Stills: `node scripts/stills.mjs <Id> <outDir> <scale> <frames...>`. Render ONLY with `scripts/render-cine.sh` (one tab per browser;
+  multi-tab renders scrambled 110 of 315 frames) and look at frames before sending. Speed ~1 frame/s, so ~45 min per 45 s video.
+
 - WHAT MAKES A DUA VIDEO WIN (owner, Dec 5): best were DuaDebt ("debt as big as a mountain"), DuaSleep ("before you sleep")
   and DuaKarb ("when things get heavy"). Why: the HOOK VISUAL literally shows the dua's topic, big and on frame 0 (a mountain of
   bills, a bed at night, a cloud ceiling pressing down), so viewers get the context instantly; the title, the visual and the
