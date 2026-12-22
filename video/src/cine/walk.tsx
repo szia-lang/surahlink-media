@@ -5,6 +5,9 @@ import {Shot, Look} from './engine';
 import {V, sm, std, mesh, rbox, group, limb, spot, dust, glowSprite, canvasTex, noiseTex, figure, car, signTex, lit, flagTex, lightSheet, op} from './kit';
 import {CineConfig, Title, clockOf} from './video';
 
+// lamp dropouts [from, to] in seconds, soft edges. Never more than 2 a second: fast full-screen strobing can trigger seizures.
+const flick = (t: number, dips: number[][], low: number) => 1 - (1 - low) * Math.max(0, ...dips.map(([a, b]) => sm(t, a, a + 0.06) * (1 - sm(t, b, b + 0.08))));
+
 // WALK: alone in a parking garage at night. The follower is only a dark, faceless outline far away. Each taught line lights that side in gold.
 type GarageOpts = {view: 'hook' | 'empty' | 'steps' | 'snap' | 'apply'} | {view: 'teach'; n: number};
 const garage = (o: GarageOpts) => (): Shot => {
@@ -49,8 +52,8 @@ const garage = (o: GarageOpts) => (): Shot => {
   const gFront = spot(scene, gold, 0, V(0.5, 1.3, 2.4), V(0, 1, -0.4), 0.4, 4, 0.8, 1024), gSide = new THREE.PointLight(gold, 0, 5, 2), gTop = spot(scene, gold, 0, V(0, 2.7, -0.38), V(0, 0, -0.4), 0.5, 3, 0.8, 1024), gLow = new THREE.PointLight(gold, 0, 5, 2); gSide.position.set(1.1, 1.0, -0.1); gLow.position.set(0, 0.14, 0.15); scene.add(gSide, gLow);
   const update = (t: number) => {
     d.update(t); const n = o.view === 'teach' ? o.n : o.view === 'snap' ? 4 : 0;
-    const raw = Math.sin(t * 31) + Math.sin(t * 17.3) + Math.sin(t * 47.1); const calm = o.view === 'teach' || o.view === 'apply' || o.view === 'snap';
-    const fk = calm ? 1 : t < 0.12 ? 1 : raw > 0.55 ? 0.18 : 1; tubes[0].m.emissiveIntensity = 2.2 * fk; tubes[0].l.intensity = tubes[0].p * fk * (calm ? 0.45 : 1);
+    const calm = o.view === 'teach' || o.view === 'apply' || o.view === 'snap';
+    const fk = calm ? 1 : flick(t, [[0.55, 0.72], [1.35, 1.75], [2.5, 2.66]], 0.18); tubes[0].m.emissiveIntensity = 2.2 * fk; tubes[0].l.intensity = tubes[0].p * fk * (calm ? 0.45 : 1);
     const vis = (line: number) => (o.view === 'snap' ? sm(t, 0.1 + line * 0.12, 0.7 + line * 0.12) * (0.75 + 0.1 * Math.sin(t * 3)) : line < n ? 1 : line === n ? sm(t, 0, 0.55) : 0);
     cover.forEach((c, i) => op(c.o, c.max * vis(c.line) * (0.94 + 0.06 * Math.sin(t * 2.6 + i)))); gFront.intensity = 13 * vis(1) * (n ? 1 : 0); gSide.intensity = 1.5 * vis(2) * (n ? 1 : 0); gTop.intensity = 3.2 * vis(3) * (n ? 1 : 0); gLow.intensity = 2.2 * vis(4) * (n ? 1 : 0);
     warm.intensity = n ? 9 : 26; rim.intensity = 34;
@@ -69,7 +72,7 @@ const tube = (): Shot => {
   scene.add(limb(V(-0.75, 0.86, -3), V(-0.75, 0.86, 3), 0.07, 0.07, std('#7c3326', 0.45, {metalness: 0.5})), limb(V(-0.95, 0.9, -3), V(-0.95, 0.9, 3), 0.035, 0.035, std('#9aa2ab', 0.35, {metalness: 0.8})), mesh(new THREE.BoxGeometry(6, 0.3, 0.35), std('#6d7680', 0.88, {bumpMap: cn}), V(0, 0.9, -1.5)));
   const m = new THREE.MeshStandardMaterial({color: '#dfe9ff', emissive: '#cfe2ff', emissiveIntensity: 1.7}); scene.add(mesh(new THREE.BoxGeometry(0.36, 0.1, 1.7), std('#59616a', 0.4, {metalness: 0.6}), V(0.1, 0.9, 0))); for (const x of [0.02, 0.18]) scene.add(limb(V(x, 0.81, -0.74), V(x, 0.81, 0.74), 0.026, 0.026, m));
   const p = new THREE.PointLight('#c4dcff', 0.7, 6, 2); p.position.set(0.1, 0.6, 0); p.castShadow = true; p.shadow.mapSize.set(1024, 1024); p.shadow.bias = -0.002; scene.add(p); spot(scene, '#ff8a4a', 5, V(2, -1, 2), V(0, 1, 0), 0.6, 4, 1, 1024); const h = glowSprite('#a9caff', 2.2, 0.3); h.position.set(0.1, 0.75, 0); scene.add(h);
-  const update = (t: number) => { const raw = Math.sin(t * 31) + Math.sin(t * 17.3) + Math.sin(t * 47.1); const k = raw > 0.3 ? 0.08 : 1; m.emissiveIntensity = 1.7 * k; p.intensity = 0.7 * k; op(h, 0.3 * k); camera.position.set(-0.5 + t * 0.06, -0.75, 1.9 - t * 0.12); camera.lookAt(0.05, 0.7, 0); };
+  const update = (t: number) => { const k = flick(t, [[0.28, 0.42], [0.86, 1.3]], 0.08); m.emissiveIntensity = 1.7 * k; p.intensity = 0.7 * k; op(h, 0.3 * k); camera.position.set(-0.5 + t * 0.06, -0.75, 1.9 - t * 0.12); camera.lookAt(0.05, 0.7, 0); };
   return {scene, camera, update};
 };
 // keys gripped in a fist

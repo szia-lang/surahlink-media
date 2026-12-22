@@ -34,6 +34,14 @@ const Grade = {
     }`,
 };
 
+// a one-pixel metal glint can be hundreds of times too bright; bloom turns it into a white blob for a single frame. Cap it (and NaN) first.
+const Clamp = {
+  uniforms: {tDiffuse: {value: null}},
+  vertexShader: Grade.vertexShader,
+  fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv;
+    void main(){ vec4 c = texture2D(tDiffuse, vUv); float m = max(c.r, max(c.g, c.b)); if (!(m >= 0.0)) c.rgb = vec3(0.0); else if (m > 8.0) c.rgb = min(c.rgb, vec3(65000.0)) * (8.0 / min(m, 65000.0)); gl_FragColor = c; }`,
+};
+
 export const Shot3D: React.FC<{build: () => Shot; look?: Look}> = ({build, look = {}}) => {
   const canvas = useRef<HTMLCanvasElement>(null);
   const frame = useCurrentFrame();
@@ -59,6 +67,7 @@ export const Shot3D: React.FC<{build: () => Shot; look?: Look}> = ({build, look 
       const target = new THREE.WebGLRenderTarget(width, height, {type: THREE.HalfFloatType, samples: 4});
       const composer = new EffectComposer(r, target);
       composer.addPass(new RenderPass(shot.scene, shot.camera));
+      composer.addPass(new ShaderPass(Clamp));
       composer.addPass(new UnrealBloomPass(new THREE.Vector2(width / 2, height / 2), look.bloom ?? 0.45, look.bloomRadius ?? 0.7, look.threshold ?? 1));
       composer.addPass(new OutputPass());
       const grade = new ShaderPass(Grade);

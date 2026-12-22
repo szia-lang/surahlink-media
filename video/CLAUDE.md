@@ -216,7 +216,9 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   Narration ~1,100 credits for the 3. ElevenLabs refused every run for ~90 min ("Query rejected by admin query settings", their side) and then
   worked: create the flow, check the node is still "not_run", and retry later with generations_count 1. The istikhara take came back without
   word timings: silencedetect pauses (-35dB, d=0.18) mapped 1:1 to the 22 phrases. Hook floors with a wet clearcoat blow out white under
-  the lamps: keep the hook floor dry. After each render run `python3 scripts/check-frames.py <mp4>` (finds scrambled frames).
+  the lamps: keep the hook floor dry. After each render run `python3 scripts/check-frames.py <mp4>` (scrambled frames, one-frame blips,
+  strobing) and look at whatever it flags. Metal glints used to flash a white blob for one frame: `engine.tsx` now caps pixels before bloom.
+  Never strobe a light more than 2 times a second, and give it soft edges (`flick` in walk.tsx).
 
 - WHAT MAKES A DUA VIDEO WIN (owner, Dec 5): best were DuaDebt ("debt as big as a mountain"), DuaSleep ("before you sleep")
   and DuaKarb ("when things get heavy"). Why: the HOOK VISUAL literally shows the dua's topic, big and on frame 0 (a mountain of

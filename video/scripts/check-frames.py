@@ -12,3 +12,11 @@ black = [i for i in range(len(a)) if a[i].max() < 16]
 print(len(a), 'frames; jumps at', jumps)
 print('SUSPECT (two jumps within 12 frames):', close)
 print('black frames:', black)
+# one-frame blips: a small area that differs from both neighbours while the neighbours match (metal glints blown up by bloom)
+B = a.reshape(-1, 12, 16, 6, 18).mean(axis=(2, 4))
+pre, post, same = np.abs(B[1:-1] - B[:-2]), np.abs(B[1:-1] - B[2:]), np.abs(B[2:] - B[:-2])
+s = (np.minimum(pre, post) - 1.5 * same).max(axis=(1, 2))
+print('one-frame blips (frame, strength):', [(int(i) + 1, round(float(s[i]))) for i in np.where(s > 5)[0]])
+# strobing: more than 3 dark/light flashes in any second is a seizure risk
+m = a.mean(axis=(1, 2)); big = [i for i in jumps if abs(m[i] - m[i - 1]) > 20]
+print('most big brightness jumps in one second:', max([sum(1 for j in big if i <= j < i + 60) for i in big] or [0]), '(keep <= 6)')
