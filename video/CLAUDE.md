@@ -219,6 +219,7 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   the lamps: keep the hook floor dry. After each render run `python3 scripts/check-frames.py <mp4>` (scrambled frames, one-frame blips,
   strobing) and look at whatever it flags. Metal glints used to flash a white blob for one frame: `engine.tsx` now caps pixels before bloom.
   Then `scripts/finish-cine.sh <master> <out.mp4> [bad frames]` makes the upload copy (~40 MB; swaps single broken frames for the one before).
+  Known: the masjid proof shot (`masjid.ts`) breaks its carpet on the shot's frame 116 every time, so pass (shot start frame + 116).
   Never strobe a light more than 2 times a second, and give it soft edges (`flick` in walk.tsx).
 
 - WHAT MAKES A DUA VIDEO WIN (owner, Dec 5): best were DuaDebt ("debt as big as a mountain"), DuaSleep ("before you sleep")
