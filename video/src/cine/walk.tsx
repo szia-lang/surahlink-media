@@ -12,7 +12,7 @@ const garage = (o: GarageOpts) => (): Shot => {
   const camera = new THREE.PerspectiveCamera(34, 9 / 16, 0.05, 60);
   const cn = noiseTex('gc', [6, 30, 120, 256], 4), wet = noiseTex('gw', [5, 12, 40], 2);
   const conc = std('#7d8790', 0.86, {bumpMap: cn, bumpScale: 1.4});
-  const fl = mesh(new THREE.PlaneGeometry(14, 34), std('#5c646c', 0.62, {roughnessMap: wet, bumpMap: cn, bumpScale: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.55, clearcoatRoughnessMap: wet}), V(0, 0, -7), false); fl.rotation.x = -Math.PI / 2; scene.add(fl);
+  const fl = mesh(new THREE.PlaneGeometry(14, 34), std('#5c646c', o.view === 'hook' ? 0.95 : 0.62, {roughnessMap: o.view === 'hook' ? null : wet, bumpMap: cn, bumpScale: 0.5, clearcoat: 0}), V(0, 0, -7), false); fl.rotation.x = -Math.PI / 2; scene.add(fl);
   scene.add(mesh(new THREE.BoxGeometry(14, 0.2, 34), conc, V(0, 2.95, -7)));
   for (const x of [-6.2, 6.2]) scene.add(mesh(new THREE.BoxGeometry(0.2, 3, 34), conc, V(x, 1.5, -7), false));
   scene.add(mesh(new THREE.BoxGeometry(14, 3, 0.2), conc, V(0, 1.5, -20), false));
@@ -23,7 +23,7 @@ const garage = (o: GarageOpts) => (): Shot => {
     for (const x of [-4.2, 4.2]) scene.add(mesh(new THREE.BoxGeometry(3.6, 0.004, 0.09), lineM, V(x, 0.003, z + 1.8), false)); }
   scene.add(new THREE.HemisphereLight('#7fa0d8', '#1a2230', 0.55));
   // lit stairwell at the far end: whoever is back there is only an outline
-  scene.add(mesh(new THREE.PlaneGeometry(2.3, 2.35), new THREE.MeshBasicMaterial({color: new THREE.Color('#bcd6ff').multiplyScalar(0.72), fog: false}), V(1.1, 1.18, -13.2), false)); const well = glowSprite('#8fb8ff', 7, 0.34); well.position.set(1.1, 1.3, -12.6); scene.add(well); spot(scene, '#a9c8ff', o.view === 'teach' ? 7 : 30, V(1.1, 1.7, -13), V(0.2, 0, -2), 0.36, 3, 0.8, 1024);
+  scene.add(mesh(new THREE.PlaneGeometry(2.3, 2.35), new THREE.MeshBasicMaterial({color: new THREE.Color('#bcd6ff').multiplyScalar(0.72), fog: false}), V(1.1, 1.18, -13.2), false)); const well = glowSprite('#8fb8ff', 7, 0.34); well.position.set(1.1, 1.3, -12.6); scene.add(well); spot(scene, '#a9c8ff', o.view === 'steps' || o.view === 'empty' ? 30 : 4, V(1.1, 1.7, -13), V(0.2, 0, -2), 0.36, 3, 0.8, 1024);
   const p2 = signTex(256, 256, '#1c4f86', [['P2', 178, 150, '#ffffff']]); scene.add(lit(p2, 0.38, 0.38, 0.35, V(-2.15, 1.75, 1.66)));
   const ex = lit(signTex(420, 160, '#0a0d0c', [['EXIT', 122, 130, '#ff3a2a']]), 0.8, 0.3, 2.6, V(1.0, 2.38, -12.4)); scene.add(ex);
   scene.add(mesh(new THREE.PlaneGeometry(0.36, 0.19), std('#fff', 0.8, {map: flagTex()}), V(2.15, 1.72, 1.655), false)); // small US flag decal on a pillar
@@ -107,7 +107,7 @@ const sill = (evening: boolean) => (): Shot => {
 
 const k = clockOf('walk'); const L: Look = {exposure: 1.1, bloom: 0.28, contrast: 0.42}, G: Look = {exposure: 1.1, bloom: 0.38, contrast: 0.42};
 export const walk: CineConfig = {
-  audio: 'audio/dua-walk.mp3', duration: k.e(18) + 0.35, ready: false, hookEnd: k.s(2),
+  audio: 'audio/dua-walk.mp3', duration: k.e(18) + 0.35, ready: true, hookEnd: k.s(2),
   title: <Title a="WALKING TO YOUR" b="CAR ALONE?" size={104} sub="SAY THIS DUA" />,
   shots: [
     [0, garage({view: 'hook'}), L], [k.s(2), garage({view: 'empty'}), L], [k.s(3), tube, L], [k.s(4), garage({view: 'steps'}), L], [k.s(5), keys, L], [k.s(6), garage({view: 'snap'}), G],

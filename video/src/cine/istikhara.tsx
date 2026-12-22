@@ -92,7 +92,7 @@ const mat = (): Shot => {
 
 const k = clockOf('istikhara'); const L: Look = {exposure: 1.08, bloom: 0.32, contrast: 0.42}, D: Look = {exposure: 1, bloom: 0.14, contrast: 0.42};
 export const istikhara: CineConfig = {
-  audio: 'audio/dua-istikhara.mp3', duration: k.e(21) + 0.35, ready: false, hookEnd: k.s(2),
+  audio: 'audio/dua-istikhara.mp3', duration: 55.44, ready: true, hookEnd: k.s(2),
   title: <Title a="TWO JOB OFFERS." b="CAN'T DECIDE?" size={104} />,
   shots: [
     [0, doors({view: 'hook'}), L], [k.s(2), deskWith('pay'), D], [k.s(3), deskWith('home'), D], [k.s(4), deskWith('list'), D], [k.s(5), deskWith('ask'), D], [k.s(6), doors({view: 'stuck'}), L], [k.s(7), doors({view: 'snap'}), L],
@@ -107,6 +107,6 @@ export const istikhara: CineConfig = {
     {ar: duas.istikhara[2], tr: 'faṣrifhu ʿannī waṣrifnī ʿanh', lead: 'If it is bad for me:', en: 'turn it away from me, and turn me away from it', at: k.s(16)},
     {ar: duas.istikhara[3], tr: 'waqdur liyal-khayra ḥaythu kāna thumma arḍinī bih', en: 'Decree what is good for me, wherever it is, then make me pleased with it', at: k.s(17)},
   ],
-  linesEnd: k.s(18), cta: k.s(20), endCard: k.mid(20, 0.62), loop: k.s(21),
+  linesEnd: k.s(18), cta: k.s(20), endCard: k.mid(20, 0.7), loop: k.s(21),
   phone: {refKey: '3:159', range: [21, 25], tr: 'And when you have decided, then rely upon Allah', label: 'SURAH ALI IMRAN · 3:159'},
 };

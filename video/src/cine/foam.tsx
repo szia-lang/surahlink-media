@@ -118,7 +118,7 @@ const pillow = (): Shot => {
 
 const k = clockOf('foam'); const L: Look = {exposure: 1.1, bloom: 0.3, contrast: 0.38}, N: Look = {exposure: 1.05, bloom: 0.22, contrast: 0.42};
 export const foam: CineConfig = {
-  audio: 'audio/dua-foam.mp3', duration: k.e(19) + 0.35, ready: false, hookEnd: k.s(2),
+  audio: 'audio/dua-foam.mp3', duration: k.e(19) + 0.35, ready: true, hookEnd: k.s(2),
   title: <Title kind="1 DHIKR" a="SINS LIKE THE" b="FOAM OF THE SEA?" size={104} sub="HERE'S WHAT TO SAY" />,
   shots: [
     [0, sea({view: 'hook'}), L], [k.s(2), night('text'), N], [k.s(3), night('scroll'), N], [k.s(4), night('pile'), N], [k.s(5), sea({view: 'wide'}), L],
