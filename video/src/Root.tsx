@@ -101,6 +101,7 @@ import {DuaCrash, DuaMall, DuaTired, crash as dCrash, mall as dMall, tired as dT
 import {DuaRestroom, DuaCarStart, DuaBedtime, restroom as dRestroom, carstart as dCarStart, bedtime as dBedtime} from './stories11/duas14';
 import {DuaStorm, DuaForgot, DuaTreasure, storm as dStorm, forgot as dForgot, treasure as dTreasure} from './stories11/duas15';
 import {DuaAirport, DuaLoan, DuaScale, airport as dAirport, loan as dLoan, scale as dScale} from './stories11/duas16';
+import {CinePreview, CINE_DUR} from './cine/preview';
 import {DuaPraise, DuaLove, DuaHayy, praise as dPraise, love as dLove, hayy as dHayy} from './stories11/duas17';
 import {PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, HOOK_DURATIONS} from './hooks/HookTests';
 
@@ -255,6 +256,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="DuaPraise" component={DuaPraise} durationInFrames={Math.round(dPraise.duration * 60)} fps={60} width={1080} height={1920} />
     <Composition id="DuaLove" component={DuaLove} durationInFrames={Math.round(dLove.duration * 60)} fps={60} width={1080} height={1920} />
     <Composition id="DuaHayy" component={DuaHayy} durationInFrames={Math.round(dHayy.duration * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="CinePreview" component={CinePreview} durationInFrames={Math.round(CINE_DUR * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusA" component={YunusA} durationInFrames={Math.round(HOOK_DURATIONS.YunusA * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusB" component={YunusB} durationInFrames={Math.round(HOOK_DURATIONS.YunusB * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusC" component={YunusC} durationInFrames={Math.round(HOOK_DURATIONS.YunusC * 60)} fps={60} width={1080} height={1920} />
