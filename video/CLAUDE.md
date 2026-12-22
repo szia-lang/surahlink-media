@@ -206,7 +206,7 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   Stills: `node scripts/stills.mjs <Id> <outDir> <scale> <frames...>`. Render ONLY with `scripts/render-cine.sh` (one tab per browser;
   multi-tab renders scrambled 110 of 315 frames) and look at frames before sending. Speed ~1 frame/s, so ~45 min per 45 s video.
 
-- Dec 22 batch, FIRST FULL CINE BATCH (2 US + 1 regular). `src/cine/video.tsx` = assembly (shots, words, proof, lines, cta; soft type),
+- Dec 22 batch, FIRST FULL CINE BATCH (2 US + 1 regular), all three rendered, checked and sent Dec 22. `src/cine/video.tsx` = assembly (shots, words, proof, lines, cta; soft type),
   `masjid.ts` = shared empty-masjid proof shot, `kit.ts` also has figure/car/signs/lightSheet. Phrases in `src/cine/scripts.json`,
   phrase times in `src/cine/timings.json` (`"estimated": true` = placeholder from `scripts/est-timings.py`; replace with real word timings,
   then set `ready: true` in the config). Compositions: CineWalk (walking to your car alone? "Allahumma-hfazni min bayni yadayya...",
