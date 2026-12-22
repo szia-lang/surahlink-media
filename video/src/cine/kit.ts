@@ -132,3 +132,52 @@ export const callScreen = (c: CanvasRenderingContext2D) => {
   c.fillStyle = '#ff5a4a'; c.font = `900 42px ${FONT}`; c.fillText('6 missed calls', 270, 560);
   [[140, '#e8392c', 2.35], [400, '#2fc55e', 0]].forEach(([x, col, rot]) => { c.fillStyle = String(col); c.beginPath(); c.arc(Number(x), 930, 82, 0, 7); c.fill(); c.save(); c.translate(Number(x), 930); c.rotate(Number(rot) - 0.75); c.strokeStyle = '#fff'; c.lineWidth = 20; c.lineCap = 'round'; c.beginPath(); c.arc(0, -26, 40, 0.5, Math.PI - 0.5); c.stroke(); c.lineWidth = 32; c.beginPath(); c.moveTo(-34, -4); c.lineTo(-30, -8); c.moveTo(34, -4); c.lineTo(30, -8); c.stroke(); c.restore(); });
 };
+
+// ---------- people (faceless), cars, signs ----------
+export const headPiece = (skinCol = '#a9836a', kufiOn = true) => {
+  const fine = noiseTex('fn', [128, 256], 3); const cap = std('#efeae0', 0.85, {bumpMap: fine, bumpScale: 0.6});
+  const g = new THREE.Group(); const head = mesh(new THREE.SphereGeometry(0.142, 48, 36), std(skinCol, 0.55, {sheen: 0.3, sheenColor: new THREE.Color('#ff9a70')})); head.scale.set(0.94, 1.1, 1);
+  const hair = mesh(new THREE.SphereGeometry(0.15, 48, 30, 0, Math.PI * 2, 0, Math.PI * 0.6), std('#17120f', 0.75, {bumpMap: fine, bumpScale: 1.5}), V(0, 0.006, -0.012)); hair.rotation.x = -0.42; hair.scale.set(0.96, 1.08, 1);
+  g.add(head, hair);
+  if (kufiOn) {
+    const prof = [[0.147, 0], [0.151, 0.012], [0.149, 0.055], [0.143, 0.078], [0.126, 0.092], [0.08, 0.101], [0.0001, 0.104]].map(([x, y]) => new THREE.Vector2(x, y));
+    g.add(mesh(new THREE.LatheGeometry(new THREE.SplineCurve(prof).getPoints(40), 64), cap, V(0, 0.072, -0.024)));
+    [0.014, 0.034, 0.054].forEach((y) => { const q = mesh(new THREE.TorusGeometry(0.1505 - y * 0.03, 0.0028, 8, 72), cap, V(0, 0.072 + y, -0.024)); q.rotation.x = Math.PI / 2; g.add(q); });
+  }
+  return g;
+};
+export type Fig = {g: THREE.Group; head: THREE.Group; arms: THREE.Group[]; legs: THREE.Group[]; walk: (t: number, amt?: number) => void};
+// standing figure, ~1.75 tall, feet at y 0, facing +z. arms/legs: [left(-x), right(+x)]
+export const figure = (top = '#2f7a55', o: {kufi?: boolean; pants?: string; skin?: string} = {}): Fig => {
+  const fine = noiseTex('fn', [128, 256], 3);
+  const cloth = std(top, 0.88, {bumpMap: fine, bumpScale: 0.7, sheen: 0.25, sheenColor: new THREE.Color(top).lerp(new THREE.Color('#ffffff'), 0.3), sheenRoughness: 0.45});
+  const pants = std(o.pants ?? '#23262f', 0.9, {bumpMap: fine, bumpScale: 0.6}), skin = std(o.skin ?? '#a9836a', 0.55), shoe = std('#d9d4cb', 0.8);
+  const g = new THREE.Group();
+  const torso = limb(V(0, 1.045, 0), V(0, 1.31, 0), 0.156, 0.172, cloth); torso.scale.set(1.16, 1, 0.8);
+  const skirt = mesh(new THREE.CylinderGeometry(0.157, 0.152, 0.17, 40), cloth, V(0, 0.975, 0)); skirt.scale.set(1.16, 1, 0.8);
+  const hem = mesh(new THREE.TorusGeometry(0.146, 0.026, 14, 40), cloth, V(0, 0.9, 0)); hem.rotation.x = Math.PI / 2; hem.scale.set(1.16, 0.82, 1);
+  const col = mesh(new THREE.TorusGeometry(0.082, 0.036, 16, 36), cloth, V(0, 1.45, -0.012)); col.rotation.x = 1.4;
+  const head = group(headPiece(o.skin, o.kufi ?? true)); head.children[0].scale.setScalar(0.82); head.position.set(0, 1.62, 0.012);
+  g.add(torso, skirt, hem, col, head, limb(V(0, 1.42, 0), V(0, 1.55, 0.005), 0.058, 0.054, skin));
+  const arms = [-1, 1].map((s) => { const a = new THREE.Group(); g.add(limb(V(0.05 * s, 1.4, -0.005), V(0.172 * s, 1.335, 0), 0.075, 0.078, cloth)); a.position.set(0.172 * s, 1.335, 0); a.add(limb(V(0, 0, 0), V(0.05 * s, -0.28, -0.01), 0.077, 0.055, cloth), limb(V(0.05 * s, -0.28, -0.01), V(0.045 * s, -0.5, 0.05), 0.054, 0.042, cloth), limb(V(0.045 * s, -0.52, 0.054), V(0.04 * s, -0.62, 0.075), 0.034, 0.03, skin)); g.add(a); return a; });
+  const legs = [-1, 1].map((s) => { const a = new THREE.Group(); a.position.set(0.088 * s, 0.9, 0); a.add(limb(V(0, 0, 0), V(0, -0.42, 0.015), 0.086, 0.068, pants), limb(V(0, -0.42, 0.015), V(0, -0.8, 0), 0.068, 0.054, pants), limb(V(0, -0.85, -0.05), V(0.012 * s, -0.857, 0.12), 0.046, 0.042, shoe)); g.add(a); return a; });
+  const walk = (t: number, amt = 1) => { const q = Math.sin(t * 5.6) * 0.42 * amt; legs[0].rotation.x = q; legs[1].rotation.x = -q; arms[0].rotation.x = -q * 0.7; arms[1].rotation.x = q * 0.7; g.position.y = Math.abs(Math.cos(t * 5.6)) * 0.02 * amt - 0.02 * amt; head.rotation.z = Math.sin(t * 5.6) * 0.02 * amt; };
+  return {g, head, arms, legs, walk};
+};
+// sedan, nose toward +x, ~4.3 long
+export const car = (color: string, lamps = false) => {
+  const paint = std(color, 0.28, {metalness: 0.55, clearcoat: 1, clearcoatRoughness: 0.08}), glass = std('#0a0e14', 0.06, {metalness: 0.3, clearcoat: 1}), dark = std('#0c0d10', 0.8), rimM = std('#b9bec8', 0.25, {metalness: 1});
+  const ex = (pts: [number, number][], d: number, m: THREE.Material, b = 0.06) => { const c = new THREE.CatmullRomCurve3(pts.map(([x, y]) => V(x, y, 0)), true, 'catmullrom', 0.12).getPoints(120).map((p) => new THREE.Vector2(p.x, p.y)); return mesh(new THREE.ExtrudeGeometry(new THREE.Shape(c), {depth: d - b * 2, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 5}), m, V(0, 0, -d / 2 + b)); };
+  const g = new THREE.Group();
+  g.add(ex([[-2.05, 0.36], [-2.08, 0.78], [-1.5, 0.88], [0.75, 0.88], [1.85, 0.74], [2.08, 0.58], [2.05, 0.34], [0, 0.28]], 1.74, paint, 0.09));
+  g.add(ex([[-1.45, 0.88], [-0.95, 1.3], [0.05, 1.34], [0.85, 0.9]], 1.44, glass, 0.08), ex([[-0.98, 1.3], [-0.85, 1.37], [-0.05, 1.39], [0.12, 1.33]], 1.36, paint, 0.03));
+  for (const x of [-1.28, 1.3]) for (const z of [-0.8, 0.8]) { const w = mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.22, 40), dark, V(x, 0.33, z)); w.rotation.x = Math.PI / 2; const r = mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.235, 10), rimM, V(x, 0.33, z)); r.rotation.x = Math.PI / 2; g.add(w, r); }
+  for (const z of [-0.62, 0.62]) { g.add(mesh(new THREE.BoxGeometry(0.05, 0.1, 0.34), new THREE.MeshStandardMaterial({color: '#dfe8f5', emissive: '#fff0d0', emissiveIntensity: lamps ? 5 : 0.05}), V(2.09, 0.62, z), false)); g.add(mesh(new THREE.BoxGeometry(0.05, 0.09, 0.36), new THREE.MeshStandardMaterial({color: '#5a0c0c', emissive: '#ff2015', emissiveIntensity: lamps ? 1.6 : 0.12}), V(-2.13, 0.68, z), false)); }
+  return g;
+};
+export const signTex = (w: number, h: number, bg: string, lines: [string, number, number, string][]) => canvasTex(w, h, (c) => { c.fillStyle = bg; c.fillRect(0, 0, w, h); c.textAlign = 'center'; lines.forEach(([s, y, size, col]) => { c.fillStyle = col; c.font = `900 ${size}px ${FONT}`; c.fillText(s, w / 2, y); }); });
+export const lit = (tex: THREE.Texture, w: number, h: number, power: number, p: THREE.Vector3) => mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({color: '#000', emissive: '#fff', emissiveMap: tex, emissiveIntensity: power, roughness: 0.6}), p, false);
+export const flagTex = () => canvasTex(380, 200, (c) => { for (let i = 0; i < 13; i++) { c.fillStyle = i % 2 ? '#e8e4da' : '#8f2a2e'; c.fillRect(0, i * 15.4, 380, 16); } c.fillStyle = '#26365e'; c.fillRect(0, 0, 152, 108); c.fillStyle = '#e8e4da'; for (let y = 0; y < 5; y++) for (let x = 0; x < 6; x++) c.fillRect(12 + x * 24, 12 + y * 20, 6, 6); });
+// additive gradient sheet of light: bright at the bottom edge, fading up
+export const lightSheet = (color: string, w: number, h: number) => { const map = canvasTex(128, 256, (c) => { const im = c.createImageData(128, 256); for (let y = 0; y < 256; y++) for (let x = 0; x < 128; x++) { const e = (0.55 + 0.45 * Math.pow(Math.abs(x / 63.5 - 1), 3)), v = 255 * e * (0.22 + 0.78 * Math.pow(y / 255, 1.5)) * Math.min(1, (255 - y) / 6); im.data.set([v, v, v, 255], (y * 128 + x) * 4); } c.putImageData(im, 0, 0); }); return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map, color, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false})); };
+export const op = (o: THREE.Object3D, v: number) => { ((o as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity = v; };

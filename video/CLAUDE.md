@@ -199,12 +199,23 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   DuaTitle subs over ~28 characters wrap to two lines and hit the frame-0 object: keep subs short.
 
 - CINE LOOK (owner, Dec 22: "more shadows, more contrast, better lighting, much nicer"): 5 s preview sent, `CinePreview` in
-  `src/cine/` (WAITING for the owner's verdict before using it for full videos). Real 3D sets in three.js instead of flat SVG:
+  `src/cine/` (APPROVED Dec 22: "Use the new look": every new video uses it). Real 3D sets in three.js instead of flat SVG:
   `engine.tsx` (`Shot3D` + `build()` returning scene/camera/update(t); HDR, bloom, ACES exposure, film grade), `kit.ts` (faceless
   limbs, bills, house, briefcase, clock, phone, spot/gobo lights, dust), `preview.tsx` (bedroom, desk, phone call shots).
   Light recipe: one warm key + cold moonlight through a blinds gobo + cold rim, low fill, env ~0.06. Whites blow out fast: key ~17.
   Stills: `node scripts/stills.mjs <Id> <outDir> <scale> <frames...>`. Render ONLY with `scripts/render-cine.sh` (one tab per browser;
   multi-tab renders scrambled 110 of 315 frames) and look at frames before sending. Speed ~1 frame/s, so ~45 min per 45 s video.
+
+- Dec 22 batch, FIRST FULL CINE BATCH (2 US + 1 regular; sets done, NARRATION PENDING on Dec 22: ElevenLabs answered every run with
+  "Query rejected by admin query settings"). `src/cine/video.tsx` = assembly (shots, words, proof, lines, cta; soft type),
+  `masjid.ts` = shared empty-masjid proof shot, `kit.ts` also has figure/car/signs/lightSheet. Phrases in `src/cine/scripts.json`,
+  phrase times in `src/cine/timings.json` (`"estimated": true` = placeholder from `scripts/est-timings.py`; replace with real word timings,
+  then set `ready: true` in the config). Compositions: CineWalk (walking to your car alone? "Allahumma-hfazni min bayni yadayya...",
+  Ibn Umar, Abu Dawud 5074; garage, gold walls light per side; 13:11), CineIstikhara (two job offers? key lines of istikharah, Jabir,
+  Bukhari 6382; two doors, one turns gold, one closes; 3:159), CineFoam ("1 DHIKR": subhanallahi wa bihamdihi x100, Abu Hurayrah,
+  Bukhari 6405/Muslim 2691; shader sea, foam clears to dawn; "major sins: repent too"; 39:53). Hisn Ids 1089, 1628, 1024.
+  ElevenLabs flows (one tts node each, run it with generations_count 1): walk dnRD4FgL2X0mctHSsA3x, istikhara jlaSx6e1zUDt9Foi5Wmp,
+  foam 2cSELsXO7aTmkI53ougs. If a generate call errors, list flows and check the node is "not_run" before running it again.
 
 - WHAT MAKES A DUA VIDEO WIN (owner, Dec 5): best were DuaDebt ("debt as big as a mountain"), DuaSleep ("before you sleep")
   and DuaKarb ("when things get heavy"). Why: the HOOK VISUAL literally shows the dua's topic, big and on frame 0 (a mountain of
