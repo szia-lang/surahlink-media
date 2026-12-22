@@ -18,5 +18,12 @@ pre, post, same = np.abs(B[1:-1] - B[:-2]), np.abs(B[1:-1] - B[2:]), np.abs(B[2:
 s = (np.minimum(pre, post) - 1.5 * same).max(axis=(1, 2))
 print('one-frame blips (frame, strength):', [(int(i) + 1, round(float(s[i]))) for i in np.where(s > 5)[0]])
 # strobing: more than 3 dark/light flashes in any second is a seizure risk
-m = a.mean(axis=(1, 2)); big = [i for i in jumps if abs(m[i] - m[i - 1]) > 20]
-print('most big brightness jumps in one second:', max([sum(1 for j in big if i <= j < i + 60) for i in big] or [0]), '(keep <= 6)')
+m = a.mean(axis=(1, 2)); st = []  # each swing of 20+ in brightness counts once, however many frames it takes
+lo = hi = m[0]; way = 0
+for k, v in enumerate(m):
+    lo, hi = min(lo, v), max(hi, v)
+    if way <= 0 and v - lo > 20: st.append(k); way = 1; lo = hi = v
+    elif way >= 0 and hi - v > 20: st.append(k); way = -1; lo = hi = v
+    elif way == 1: lo = hi if hi == v else lo
+    elif way == -1: hi = lo if lo == v else hi
+print('most big brightness swings in one second:', max([sum(1 for j in st if i <= j < i + 60) for i in st] or [0]), '(keep <= 6)')
