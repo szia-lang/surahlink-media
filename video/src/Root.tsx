@@ -119,6 +119,16 @@ import {awakeCfg} from './cine/awake';
 const CineAwake: React.FC = () => <CineVideo c={awakeCfg} />;
 import {steadyCfg} from './cine/steady';
 const CineSteady: React.FC = () => <CineVideo c={steadyCfg} />;
+import {snowCfg} from './cine/snow';
+const CineSnow: React.FC = () => <CineVideo c={snowCfg} />;
+import {enterCfg} from './cine/enter';
+const CineEnter: React.FC = () => <CineVideo c={enterCfg} />;
+import {fridayCfg} from './cine/friday';
+const CineFriday: React.FC = () => <CineVideo c={fridayCfg} />;
+import {trappedCfg} from './cine/trapped';
+const CineTrapped: React.FC = () => <CineVideo c={trappedCfg} />;
+import {graveCfg} from './cine/grave';
+const CineGrave: React.FC = () => <CineVideo c={graveCfg} />;
 import {DuaPraise, DuaLove, DuaHayy, praise as dPraise, love as dLove, hayy as dHayy} from './stories11/duas17';
 import {PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, HOOK_DURATIONS} from './hooks/HookTests';
 
@@ -282,6 +292,11 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="CineHost" component={CineHost} durationInFrames={Math.round(hostCfg.duration * 60)} fps={60} width={1080} height={1920} />
       <Composition id="CineAwake" component={CineAwake} durationInFrames={Math.round(awakeCfg.duration * 60)} fps={60} width={1080} height={1920} />
       <Composition id="CineSteady" component={CineSteady} durationInFrames={Math.round(steadyCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineSnow" component={CineSnow} durationInFrames={Math.round(snowCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineEnter" component={CineEnter} durationInFrames={Math.round(enterCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineFriday" component={CineFriday} durationInFrames={Math.round(fridayCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineTrapped" component={CineTrapped} durationInFrames={Math.round(trappedCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineGrave" component={CineGrave} durationInFrames={Math.round(graveCfg.duration * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusA" component={YunusA} durationInFrames={Math.round(HOOK_DURATIONS.YunusA * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusB" component={YunusB} durationInFrames={Math.round(HOOK_DURATIONS.YunusB * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusC" component={YunusC} durationInFrames={Math.round(HOOK_DURATIONS.YunusC * 60)} fps={60} width={1080} height={1920} />
