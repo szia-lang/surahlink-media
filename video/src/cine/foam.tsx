@@ -89,7 +89,7 @@ const beads = (): Shot => {
   return {scene, camera, update};
 };
 // commute (dawn road from the driver's seat), walk (street at golden hour), sleep (lamp and pillow)
-const drive = (): Shot => {
+export const drive = (): Shot => {
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#1a2036'); scene.fog = new THREE.FogExp2('#c9845a', 0.018); const camera = new THREE.PerspectiveCamera(46, 9 / 16, 0.05, 200);
   const sky = canvasTex(64, 512, (c) => { const g = c.createLinearGradient(0, 0, 0, 512); [[0, '#1c2b52'], [0.45, '#6b5a7e'], [0.72, '#e08a50'], [1, '#ffd08a']].forEach(([a, b]) => g.addColorStop(Number(a), String(b))); c.fillStyle = g; c.fillRect(0, 0, 64, 512); }); scene.add(mesh(new THREE.PlaneGeometry(160, 60), new THREE.MeshBasicMaterial({map: sky, fog: false, color: new THREE.Color(0.8, 0.8, 0.8)}), V(0, 29, -95), false)); const sun = glowSprite('#ffc478', 26, 0.9); (sun.material as THREE.SpriteMaterial).fog = false; sun.position.set(6, 6, -90); scene.add(sun);
   const road = mesh(new THREE.PlaneGeometry(11, 200), std('#2b2f38', 0.6), V(0, 0, -90), false); road.rotation.x = -Math.PI / 2; const land = mesh(new THREE.PlaneGeometry(200, 200), std('#3a3a30', 1), V(0, -0.03, -90), false); land.rotation.x = -Math.PI / 2; scene.add(road, land);
@@ -99,7 +99,7 @@ const drive = (): Shot => {
   const update = (t: number) => { const v = t * 17; dash.forEach((m, i) => m.position.set(1.9, 0.01, 4 - ((i * 8 + 128 - (v % 8)) % 128))); poles.forEach((p, i) => p.position.set(i % 2 ? 6.4 : -6.4, 0, 6 - ((i * 10 + 1400 - v) % 140))); c1.position.set(-0.4, 0, -15 - Math.sin(t) * 0.6); wheel.rotation.z = Math.sin(t * 1.4) * 0.06; camera.position.set(0, 1.32 + Math.sin(t * 13) * 0.003, 1.75); camera.lookAt(0.0, 1.34, -8); };
   return {scene, camera, update};
 };
-const stroll = (): Shot => {
+export const stroll = (): Shot => {
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#d98a52'); scene.fog = new THREE.FogExp2('#e59a5e', 0.05); const camera = new THREE.PerspectiveCamera(36, 9 / 16, 0.05, 80);
   const walkT = canvasTex(256, 512, (c) => { c.fillStyle = '#8f897e'; c.fillRect(0, 0, 256, 512); c.fillStyle = '#5c574e'; c.fillRect(0, 0, 256, 7); }); walkT.wrapS = walkT.wrapT = THREE.RepeatWrapping; walkT.repeat.set(1, 26); const p = mesh(new THREE.PlaneGeometry(2.1, 46), std('#fff', 0.85, {map: walkT, bumpMap: noiseTex('gc', [6, 30, 120, 256], 4), bumpScale: 0.8}), V(0, 0.01, -14), false); p.rotation.x = -Math.PI / 2; const gr = mesh(new THREE.PlaneGeometry(50, 60), std('#4e6034', 1, {bumpMap: noiseTex('gs', [120, 256], 14), bumpScale: 4}), V(0, 0, -16), false); gr.rotation.x = -Math.PI / 2; scene.add(p, gr);
   const bark = std('#3b281a', 0.95, {bumpMap: noiseTex('bk', [14, 60], 2), bumpScale: 4}); for (let i = 0; i < 9; i++) for (const s of [-1, 1]) { const z = 0.5 - i * 3.1 + (s > 0 ? 1.3 : 0), x = s * (1.75 + random('tx' + i + s) * 0.35); scene.add(limb(V(x, 0, z), V(x + s * 0.12, 2.7, z), 0.15, 0.08, bark)); for (let k = 0; k < 9; k++) { const r = 0.5 + random(`tr${i}${s}${k}`) * 0.42; scene.add(mesh(new THREE.IcosahedronGeometry(r, 3), std(['#a8541e', '#c47a26', '#8a3f1c'][k % 3], 0.95, {bumpMap: noiseTex('lf', [40, 120], 2), bumpScale: 5}), V(x + (random(`ta${i}${s}${k}`) - 0.5) * 1.9, 2.9 + random(`tb${i}${s}${k}`) * 1.3, z + (random(`tc${i}${s}${k}`) - 0.5) * 1.8))); } }

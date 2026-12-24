@@ -109,6 +109,16 @@ const CineIstikhara: React.FC = () => <CineVideo c={cineIstikhara} />;
 import {foam as cineFoam} from './cine/foam';
 const CineFoam: React.FC = () => <CineVideo c={cineFoam} />;
 const CineWalk: React.FC = () => <CineVideo c={cineWalk} />;
+import {hillsCfg} from './cine/hills';
+const CineHills: React.FC = () => <CineVideo c={hillsCfg} />;
+import {bodyCfg} from './cine/body';
+const CineBody: React.FC = () => <CineVideo c={bodyCfg} />;
+import {hostCfg} from './cine/host';
+const CineHost: React.FC = () => <CineVideo c={hostCfg} />;
+import {awakeCfg} from './cine/awake';
+const CineAwake: React.FC = () => <CineVideo c={awakeCfg} />;
+import {steadyCfg} from './cine/steady';
+const CineSteady: React.FC = () => <CineVideo c={steadyCfg} />;
 import {DuaPraise, DuaLove, DuaHayy, praise as dPraise, love as dLove, hayy as dHayy} from './stories11/duas17';
 import {PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, HOOK_DURATIONS} from './hooks/HookTests';
 
@@ -267,6 +277,11 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="CineIstikhara" component={CineIstikhara} durationInFrames={Math.round(cineIstikhara.duration * 60)} fps={60} width={1080} height={1920} />
       <Composition id="CineFoam" component={CineFoam} durationInFrames={Math.round(cineFoam.duration * 60)} fps={60} width={1080} height={1920} />
       <Composition id="CineWalk" component={CineWalk} durationInFrames={Math.round(cineWalk.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineHills" component={CineHills} durationInFrames={Math.round(hillsCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineBody" component={CineBody} durationInFrames={Math.round(bodyCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineHost" component={CineHost} durationInFrames={Math.round(hostCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineAwake" component={CineAwake} durationInFrames={Math.round(awakeCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineSteady" component={CineSteady} durationInFrames={Math.round(steadyCfg.duration * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusA" component={YunusA} durationInFrames={Math.round(HOOK_DURATIONS.YunusA * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusB" component={YunusB} durationInFrames={Math.round(HOOK_DURATIONS.YunusB * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusC" component={YunusC} durationInFrames={Math.round(HOOK_DURATIONS.YunusC * 60)} fps={60} width={1080} height={1920} />

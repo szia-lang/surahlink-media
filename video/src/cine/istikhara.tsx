@@ -77,7 +77,7 @@ const deskWith = (kind: 'pay' | 'home' | 'list' | 'ask') => (): Shot => {
   return {scene, camera, update};
 };
 // a prayer mat on the floor in window light, before dawn. Nobody on it.
-const mat = (): Shot => {
+export const mat = (): Shot => {
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#04060b'); scene.fog = new THREE.FogExp2('#0c1626', 0.09); const camera = new THREE.PerspectiveCamera(36, 9 / 16, 0.05, 30);
   const wt = woodTex('mt', [104, 66, 40], 9, 2); const fl = mesh(new THREE.PlaneGeometry(9, 9), std('#fff', 0.4, {map: wt, bumpMap: wt, bumpScale: 0.7}), undefined, false); fl.rotation.x = -Math.PI / 2; scene.add(fl, mesh(new THREE.PlaneGeometry(9, 5), std('#5d6b84', 0.92, {bumpMap: noiseTex('pl', [8, 40, 180], 3), bumpScale: 1.2}), V(0, 2.5, -2.4), false), rbox(9, 0.16, 0.04, 0.01, std('#8c93a0', 0.6), V(0, 0.08, -2.38)));
   const rug = canvasTex(600, 1000, (c) => { c.fillStyle = '#17483a'; c.fillRect(0, 0, 600, 1000); c.strokeStyle = '#d2a448'; c.lineWidth = 12; c.strokeRect(34, 34, 532, 932); c.lineWidth = 4; c.strokeRect(60, 60, 480, 880); c.fillStyle = '#0f3428'; c.beginPath(); c.moveTo(130, 880); c.lineTo(130, 430); c.quadraticCurveTo(140, 240, 300, 150); c.quadraticCurveTo(460, 240, 470, 430); c.lineTo(470, 880); c.closePath(); c.fill(); c.lineWidth = 9; c.stroke(); c.fillStyle = '#d2a448'; for (let i = 0; i < 9; i++) { c.beginPath(); c.arc(108 + i * 48, 918, 7, 0, 7); c.fill(); } });

@@ -56,7 +56,7 @@ const Lesson: React.FC<Line & {n: number; total: number}> = ({ar, tr, en, lead, 
   return (
     <div style={{...glass, position: 'absolute', top: 170, left: 44, right: 44, padding: '26px 36px 36px', opacity: s, transform: `translateY(${interpolate(s, [0, 1], [-34, 0])}px)`}}>
       <div style={{fontWeight: 900, fontSize: 30, letterSpacing: 5, color: '#ffd98a'}}>LINE {n} / {total}</div>
-      <div style={{fontFamily: QURAN_FONT, fontSize: ar.length > 60 ? 58 : 72, lineHeight: 1.95, paddingBottom: 18, color: GOLD, direction: 'rtl', textShadow: '0 0 40px rgba(255,170,60,.35)'}}>{ar}</div>
+      <div style={{fontFamily: QURAN_FONT, fontSize: ar.length > 78 ? 49 : ar.length > 60 ? 58 : 72, lineHeight: 1.95, paddingBottom: 18, color: GOLD, direction: 'rtl', textShadow: '0 0 40px rgba(255,170,60,.35)'}}>{ar}</div>
       <div style={{fontWeight: 800, fontStyle: 'italic', fontSize: 38, lineHeight: 1.2, color: '#b9cdf0'}}>{tr}</div>
       {lead && <div style={{fontWeight: 800, fontSize: 40, color: '#ffd98a', marginTop: 12}}>{lead}</div>}
       <div style={{fontWeight: 900, fontSize: 49, lineHeight: 1.15, color: '#fff', marginTop: lead ? 2 : 12}}>{en}</div>

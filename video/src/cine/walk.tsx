@@ -90,7 +90,7 @@ const keys = (): Shot => {
   return {scene, camera, update};
 };
 // a front window: morning sun or evening dusk, dua book and mug on the sill
-const sill = (evening: boolean) => (): Shot => {
+export const sill = (evening: boolean) => (): Shot => {
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#06070b'); const camera = new THREE.PerspectiveCamera(34, 9 / 16, 0.05, 30);
   const sky = canvasTex(64, 512, (c) => { const g = c.createLinearGradient(0, 0, 0, 512); (evening ? [[0, '#0e1a3a'], [0.5, '#3b2f5e'], [0.8, '#c7603e'], [1, '#ffae5a']] : [[0, '#6fa3d8'], [0.55, '#f3c892'], [0.8, '#ffdf9e'], [1, '#fff0c4']]).forEach(([a, b]) => g.addColorStop(Number(a), String(b))); c.fillStyle = g; c.fillRect(0, 0, 64, 512); });
   scene.add(mesh(new THREE.PlaneGeometry(12, 8), new THREE.MeshBasicMaterial({map: sky, color: new THREE.Color(evening ? 0.75 : 1.0, evening ? 0.75 : 1.0, evening ? 0.75 : 1.0)}), V(0, 2.1, -7), false));
