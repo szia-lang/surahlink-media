@@ -244,6 +244,13 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
 - Dec 24 batch (3 US + 2 regular): `hills` (takbir uphill / tasbih downhill, Bukhari 2993), `body` (Allahumma 'afini fi badani, Abu Dawud 5090),
   `host` (dua for the host, Muslim 2042), `awake` (waking at night, Bukhari 1154, wording Ibn Majah 3878), `steady` (a'inni 'ala dhikrika, Abu Dawud 1522).
 
+- Batch for Dec 25 (3 US + 2 regular): `snow` (opening dua "ba'id bayni", Bukhari 744), `enter` (Bismillahi walajna, Abu Dawud 5096 + Muslim 2018),
+  `friday` (salawat, Muslim 408 + Abu Dawud 1047), `trapped` (dua of Yunus, Tirmidhi 3505 + 21:87, no figure for Yunus: only a whale with a light in it),
+  `grave` (salam to the graves, Muslim 975). Phone ayat: 11:114, 24:61, 33:56, 21:88, 59:10.
+- `src/cine/stage.ts` = shared set helpers for new videos: `stage`, `flat`, `sunLight`, `fall` (snow/rain/embers), `beamPlane` (soft light shaft; do not use open cones,
+  their edges show), `houseFront` (US house + flag), `grocery`, `notes` (sticky notes with ticks), `wood`, `plaster`, `label`.
+- Lights held in the hands: keep orbs at chest height and small, or the bloom hides the head. Additive "glow sheets" in a doorway wash the whole shot milky above ~0.2 opacity.
+
 ## THE WINNING FORMAT (owner, Dec 1) - use this for every new video
 Owner: Kursi2 ("Ayat al-Kursi is the greatest ayah in the entire Quran... the Prophet ﷺ said it himself") got the MOST views of anything.
 Why it worked: calm narrator, hook straight to the point, full context of what is going on. Copy its structure exactly:
