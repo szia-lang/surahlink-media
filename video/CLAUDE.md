@@ -239,6 +239,8 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   - `sets.ts` also has skyDome, livePhone, ledClock, seated, bubble, steam, pines, pill, say. `stills.mjs` = one bundle, 3 browsers, fails on any bad frame.
   - One bad shot in a finished master: re-render only its frames and swap them in with `scripts/splice-cine.sh` (cuts by frame number; an `overlay` by time
     drops every other frame). In `hills`, tie the camera height to the terrain or a near hill sweeps over the car: check side shots across ALL their frames.
+  - Flicker trap: a strong light behind a window makes the frame and curtain edges glow on and off every few frames. Use an unlit (MeshBasic) frame, a matte
+    reveal, and keep curtains clear of the opening (`awake.tsx`). A run of small one-frame blips from check-frames.py is the sign: zoom in on it.
 - Dec 24 batch (3 US + 2 regular): `hills` (takbir uphill / tasbih downhill, Bukhari 2993), `body` (Allahumma 'afini fi badani, Abu Dawud 5090),
   `host` (dua for the host, Muslim 2042), `awake` (waking at night, Bukhari 1154, wording Ibn Majah 3878), `steady` (a'inni 'ala dhikrika, Abu Dawud 1522).
 
