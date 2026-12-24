@@ -228,6 +228,18 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   narration all say the same thing and push it forward together. Every new dua: pick a topic people instantly recognise, open on
   one huge literal image of it, and keep that same image transforming as each line is taught (mountain melts, ceiling lifts).
 
+- OWNER, Dec 24: "a little bit faster paced" + "make the hook more engaging, especially with the character/avatar itself". Now the DEFAULT:
+  - PACE: narration sped up 1.12x with ffmpeg `atempo` (pitch kept) from the untouched ElevenLabs take, `timings.json` divided by the same factor.
+    No shot over about 3 s: split long lines with `k.mid(i, 0.5)` (new camera angle, same scene) and split the masjid proof shot with extra shots
+    inside the proof window (the card stays up).
+  - HOOK = 2 shots (0 and `k.s(1)`), and the faceless avatar is front and centre DOING something from frame 0: driving with the family cheering,
+    bouncing a knee inside a giant loading ring, bringing the platter to you, reaching for the phone then pulling back, running as lanterns die.
+  - `src/cine/sets.ts` `avatar(top, {kufi, pants})` -> `{g, tor, head, pose(p)}`: give hip, body rotation, 2 hand + 2 foot targets, elbows and knees are solved.
+    `runPose(phase)` = run cycle. Keep the head below the title (top ~35%), and lamps well away from the white kufi (it blows out).
+  - `sets.ts` also has skyDome, livePhone, ledClock, seated, bubble, steam, pines, pill, say. `stills.mjs` = one bundle, 3 browsers, fails on any bad frame.
+- Dec 24 batch (3 US + 2 regular): `hills` (takbir uphill / tasbih downhill, Bukhari 2993), `body` (Allahumma 'afini fi badani, Abu Dawud 5090),
+  `host` (dua for the host, Muslim 2042), `awake` (waking at night, Bukhari 1154, wording Ibn Majah 3878), `steady` (a'inni 'ala dhikrika, Abu Dawud 1522).
+
 ## THE WINNING FORMAT (owner, Dec 1) - use this for every new video
 Owner: Kursi2 ("Ayat al-Kursi is the greatest ayah in the entire Quran... the Prophet ﷺ said it himself") got the MOST views of anything.
 Why it worked: calm narrator, hook straight to the point, full context of what is going on. Copy its structure exactly:
