@@ -133,6 +133,12 @@ import {canceledCfg} from './cine/canceled';
 const CineCanceled: React.FC = () => <CineVideo c={canceledCfg} />;
 import {mondayCfg} from './cine/monday';
 const CineMonday: React.FC = () => <CineVideo c={mondayCfg} />;
+import {dogCfg} from './cine/dog';
+const CineDog: React.FC = () => <CineVideo c={dogCfg} />;
+import {sevenCfg} from './cine/seven';
+const CineSeven: React.FC = () => <CineVideo c={sevenCfg} />;
+import {boyCfg} from './cine/boy';
+const CineBoy: React.FC = () => <CineVideo c={boyCfg} />;
 import {DuaPraise, DuaLove, DuaHayy, praise as dPraise, love as dLove, hayy as dHayy} from './stories11/duas17';
 import {PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, HOOK_DURATIONS} from './hooks/HookTests';
 
@@ -303,6 +309,9 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="CineGrave" component={CineGrave} durationInFrames={Math.round(graveCfg.duration * 60)} fps={60} width={1080} height={1920} />
       <Composition id="CineCanceled" component={CineCanceled} durationInFrames={Math.round(canceledCfg.duration * 60)} fps={60} width={1080} height={1920} />
       <Composition id="CineMonday" component={CineMonday} durationInFrames={Math.round(mondayCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineDog" component={CineDog} durationInFrames={Math.round(dogCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineSeven" component={CineSeven} durationInFrames={Math.round(sevenCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineBoy" component={CineBoy} durationInFrames={Math.round(boyCfg.duration * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusA" component={YunusA} durationInFrames={Math.round(HOOK_DURATIONS.YunusA * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusB" component={YunusB} durationInFrames={Math.round(HOOK_DURATIONS.YunusB * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusC" component={YunusC} durationInFrames={Math.round(HOOK_DURATIONS.YunusC * 60)} fps={60} width={1080} height={1920} />

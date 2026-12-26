@@ -251,6 +251,12 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   their edges show), `houseFront` (US house + flag), `grocery`, `notes` (sticky notes with ticks), `wood`, `plaster`, `label`.
 - Lights held in the hands: keep orbs at chest height and small, or the bloom hides the head. Additive "glow sheets" in a doorway wash the whole shot milky above ~0.2 opacity.
 
+- Batch for Dec 27 (3 US + 2 regular): `canceled`, `monday`, `dog` (barking at night, Abu Dawud 5103), `seven` (between the two sujood, Abu Dawud 850 + Tirmidhi 284 + Ibn Majah 898),
+  `boy` (Allahumma-kfinihim bima shi't, Muslim 3005; the boy and the men are never drawn: only torches, falling gear, an empty boat). Phone ayat for the last two: 23:118, 2:137.
+- `src/cine/world.ts` = shared props: `screen` / `sheet` (live canvas, emissive / paper), `orb`, poses `SUJOOD` `SIT` `STAND()` `DUA()` + `lerpPose`, `beast('dog'|'donkey')`, `rooster`,
+  `chess`, `wisps`, `bedSet`, `suitcase`, `airliner`, `tag`. Dark glossy props vanish on a dark set: put a big `glowSprite` behind them (`boy.tsx`).
+  See-through figure ("ghost"): draw a depth-only copy first, or the joints show as overlapping circles (`seven.tsx`).
+
 ## THE WINNING FORMAT (owner, Dec 1) - use this for every new video
 Owner: Kursi2 ("Ayat al-Kursi is the greatest ayah in the entire Quran... the Prophet ﷺ said it himself") got the MOST views of anything.
 Why it worked: calm narrator, hook straight to the point, full context of what is going on. Copy its structure exactly:
