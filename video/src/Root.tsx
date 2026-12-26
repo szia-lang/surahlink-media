@@ -129,6 +129,10 @@ import {trappedCfg} from './cine/trapped';
 const CineTrapped: React.FC = () => <CineVideo c={trappedCfg} />;
 import {graveCfg} from './cine/grave';
 const CineGrave: React.FC = () => <CineVideo c={graveCfg} />;
+import {canceledCfg} from './cine/canceled';
+const CineCanceled: React.FC = () => <CineVideo c={canceledCfg} />;
+import {mondayCfg} from './cine/monday';
+const CineMonday: React.FC = () => <CineVideo c={mondayCfg} />;
 import {DuaPraise, DuaLove, DuaHayy, praise as dPraise, love as dLove, hayy as dHayy} from './stories11/duas17';
 import {PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, HOOK_DURATIONS} from './hooks/HookTests';
 
@@ -297,6 +301,8 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="CineFriday" component={CineFriday} durationInFrames={Math.round(fridayCfg.duration * 60)} fps={60} width={1080} height={1920} />
       <Composition id="CineTrapped" component={CineTrapped} durationInFrames={Math.round(trappedCfg.duration * 60)} fps={60} width={1080} height={1920} />
       <Composition id="CineGrave" component={CineGrave} durationInFrames={Math.round(graveCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineCanceled" component={CineCanceled} durationInFrames={Math.round(canceledCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineMonday" component={CineMonday} durationInFrames={Math.round(mondayCfg.duration * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusA" component={YunusA} durationInFrames={Math.round(HOOK_DURATIONS.YunusA * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusB" component={YunusB} durationInFrames={Math.round(HOOK_DURATIONS.YunusB * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusC" component={YunusC} durationInFrames={Math.round(HOOK_DURATIONS.YunusC * 60)} fps={60} width={1080} height={1920} />
