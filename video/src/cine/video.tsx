@@ -68,12 +68,12 @@ const Small: React.FC<{text: string}> = ({text}) => <div style={{position: 'abso
 export type CineShot = [at: number, build: () => Shot, look?: Look];
 export type CineConfig = {
   audio: string; duration: number; ready: boolean; title: React.ReactNode; hookEnd: number; shots: CineShot[]; words: [number, number, string, ('gold' | 'tick')?][];
-  proof: {at: number; end: number; source: string; text: string; gold: string; size?: number}; lines: Line[]; linesEnd: number; small?: [number, number, string][];
+  proof: {at: number; end: number; source: string; text: string; gold: string; size?: number; build?: () => Shot; look?: Look}; lines: Line[]; linesEnd: number; small?: [number, number, string][];
   cta: number; endCard: number; loop: number; phone: {refKey: keyof typeof ayat; range: [number, number]; tr: string; label: string};
 };
 export const CineVideo: React.FC<{c: CineConfig}> = ({c}) => {
   const seg = (a: number, b: number, el: React.ReactNode, key: string) => <Sequence key={key} from={F(a)} durationInFrames={Math.max(1, F(b) - F(a))}>{el}</Sequence>;
-  const all: CineShot[] = [...c.shots, [c.proof.at, masjid, {exposure: 1.05, bloom: 0.3, contrast: 0.42}] as CineShot].sort((x, y) => x[0] - y[0]);
+  const all: CineShot[] = [...c.shots, [c.proof.at, c.proof.build ?? masjid, c.proof.look ?? {exposure: 1.25, bloom: 0.3, contrast: 0.42}] as CineShot].sort((x, y) => x[0] - y[0]);
   return (
     <AbsoluteFill style={{background: '#000'}}>
       {all.map(([at, build, look], i) => seg(at, i + 1 < all.length ? all[i + 1][0] : c.cta, <Shot3D build={build} look={look} />, 's' + i))}
