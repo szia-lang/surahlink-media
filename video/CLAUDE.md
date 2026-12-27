@@ -257,6 +257,20 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   `chess`, `wisps`, `bedSet`, `suitcase`, `airliner`, `tag`. Dark glossy props vanish on a dark set: put a big `glowSprite` behind them (`boy.tsx`).
   See-through figure ("ghost"): draw a depth-only copy first, or the joints show as overlapping circles (`seven.tsx`).
 
+- OWNER, Dec 27: "a little more faster paced, more lighting, contrast, grain, brightness, avatar more animated, pay attention to the little things". Now the DEFAULT:
+  - PACE: narration sped up 1.2x (was 1.12x), 18-20 shots in ~38 s, hook shots 1.2-1.8 s, no shot over ~2.8 s.
+  - LOOK (`engine.tsx` Look): `grain` (default 0.052, layered, stronger in the mids), `lift` (opens the shadows), saturation 1.16. Daytime sets, bright saturated walls,
+    one strong coloured top per avatar. Exposure ~0.92 outdoors, ~1.05 indoors, 1.1-1.35 night.
+  - `src/cine/day.ts` = bright shared sets and props: `sunny` (sunlit room), `country` (day/gold/dusk/night, grass/sand), `vehicle('suv'|'truck')`, `tree`, `palm` (bend/droop),
+    `rock`, `sheep`, `well`, `bag`, `asphalt`, `words` (matte 3D lettering), `halo`. Curved surfaces, no visible facets.
+  - AVATAR (`sets.ts`): poses take `grip` (0 open .. 1 fist per hand), `open` (palms up for dua), `flat` (hands on a surface); `clock.t` adds breathing and weight shift by itself.
+    `spring` (overshoot) and `wob` (decaying shake) in `world.ts` make moves snap. `pointer(col)` = big hand that taps phones: `to(tip, dir)`. `bust()` for people in car windows.
+  - LITTLE THINGS checklist, on stills at start/middle/end of every shot: words behind a hand, prop or caption; anything cropped at the edge (frame is only ~1.9 m wide at 5 m);
+    crown/prop hidden behind the lesson card (top 40%); caption (y ~72%) covering the key prop; a point light too close to a surface (white patch); glowing planes brighter than ~1 wash out
+    the avatar standing in front (use a gold gradient texture); an object the camera flies through; hanging lamps lined up into one blob.
+- Batch for Dec 28 (3 US + 2 regular): `goodbye` (dua for a traveler, Tirmidhi 3444), `restart` (17:80, Tirmidhi 3139), `eye` (barakah instead of the evil eye, Ibn Majah 3509),
+  `empty` (Musa's dua 28:24: only the desert, well, flock and shade, he is never drawn), `sins` (Allahumma-ghfir li dhanbi kullah, Muslim 483; sins are stones). Phone ayat: 2:197, 29:69, 113:5, 35:15, 4:110.
+
 ## THE WINNING FORMAT (owner, Dec 1) - use this for every new video
 Owner: Kursi2 ("Ayat al-Kursi is the greatest ayah in the entire Quran... the Prophet ﷺ said it himself") got the MOST views of anything.
 Why it worked: calm narrator, hook straight to the point, full context of what is going on. Copy its structure exactly:
