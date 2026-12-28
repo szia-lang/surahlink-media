@@ -268,6 +268,8 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   - LITTLE THINGS checklist, on stills at start/middle/end of every shot: words behind a hand, prop or caption; anything cropped at the edge (frame is only ~1.9 m wide at 5 m);
     crown/prop hidden behind the lesson card (top 40%); caption (y ~72%) covering the key prop; a point light too close to a surface (white patch); glowing planes brighter than ~1 wash out
     the avatar standing in front (use a gold gradient texture); an object the camera flies through; hanging lamps lined up into one blob.
+- RENDER QUEUE LIMIT: a background command is killed after 2 h at most, and that includes time spent waiting. Queue at most 3 videos (~35 min each) and start the queue only when the
+  previous one is done. If one is killed while encoding, the finished JPEGs are still in `/tmp/tmp.*/all`: re-encode from there instead of rendering again.
 - Batch for Dec 28 (3 US + 2 regular): `goodbye` (dua for a traveler, Tirmidhi 3444), `restart` (17:80, Tirmidhi 3139), `eye` (barakah instead of the evil eye, Ibn Majah 3509),
   `empty` (Musa's dua 28:24: only the desert, well, flock and shade, he is never drawn), `sins` (Allahumma-ghfir li dhanbi kullah, Muslim 483; sins are stones). Phone ayat: 2:197, 29:69, 113:5, 35:15, 4:110.
 
