@@ -366,3 +366,9 @@ Khidr and Cave are silent (text-only, sound effects): a cheaper format when cred
 Needs a session running on the owner's computer with the Claude in Chrome extension (logged into business.facebook.com).
 Upload the MP4 from `out/` (or the owner's Downloads), paste the caption, schedule for Facebook + Instagram.
 Always stop before the final Schedule/Publish click and let the owner confirm.
+
+### Lessons from the Dec 29 batch's final check
+- Look at flagged "blips" at close range, several frames in a row: they were surfaces sharing a depth (room picture vs wall behind an open door) and wings whose tips were not joined. Keep backdrop layers at least 0.05 apart.
+- Never let a held prop pass in front of a face, and keep side labels inside x ±0.44.
+- Check any animal's joints in stills at both ends of the movement. Calm flap: ~12–15 rad/s.
+- `scripts/fix-cine.sh <Name> a-b [a-b …]` re-renders several frame ranges with one bundle and splices them in.
