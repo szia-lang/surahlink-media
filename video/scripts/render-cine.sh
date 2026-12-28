@@ -13,5 +13,5 @@ for p in "${pids[@]}"; do wait "$p"; done
 mkdir "$W/all"; for f in "$W"/p?/*.jpeg; do n=$(basename "$f" .jpeg); n=${n#element-}; mv "$f" "$W/all/$(printf %05d $((10#$n))).jpeg"; done
 [ "$(ls "$W/all" | wc -l)" = "$N" ] || { echo "missing frames in $W/all"; exit 1; }
 D=$(python3 -c "print($N/60)")
-ffmpeg -v error -y -framerate 60 -i "$W/all/%05d.jpeg" -i "$AUDIO" -t "$D" -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -vf "scale=out_color_matrix=bt709:out_range=tv" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -movflags +faststart "$OUT"
+ffmpeg -v error -y -framerate 60 -i "$W/all/%05d.jpeg" -i "$AUDIO" -t "$D" -c:v libx264 -preset veryfast -crf 12 -pix_fmt yuv420p -vf "scale=out_color_matrix=bt709:out_range=tv" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -movflags +faststart "$OUT"
 rm -rf "$W"; echo "OK $OUT"
