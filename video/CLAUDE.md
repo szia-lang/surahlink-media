@@ -273,6 +273,21 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
 - Batch for Dec 28 (3 US + 2 regular): `goodbye` (dua for a traveler, Tirmidhi 3444), `restart` (17:80, Tirmidhi 3139), `eye` (barakah instead of the evil eye, Ibn Majah 3509),
   `empty` (Musa's dua 28:24: only the desert, well, flock and shade, he is never drawn), `sins` (Allahumma-ghfir li dhanbi kullah, Muslim 483; sins are stones). Phone ayat: 2:197, 29:69, 113:5, 35:15, 4:110.
 
+- OWNER, Dec 28: "you remade the same videos last time, make sure you make NEW videos". The files were new, but topics overlapped and every one used the same recipe. So, every batch:
+  - 5 topics NOT in the batch lists above (check them all first), and 5 different worlds, times of day, main colours and characters. Do not reuse shots, sets or hooks from the last batches.
+  - Vary the FORMAT, not only the topic. Avoid the worn recipe: "say this" + dua line by line, house front, masjid, bedroom at night, orbs in the hands.
+    The Dec 29 batch uses: one everyday thing -> one hadith shown as a small story -> one ayah in 2-3 pieces -> three things to do today.
+  - One visual idea carries the whole video (a ladder of islands, a pot of soup, a loose camel, 100 lanterns, a tiny tree at the end of the world).
+- Batch for Dec 29 (3 US + 2 regular): `feed` (look at who has less, Muslim 2963 + 20:131, floating islands), `soup` (add water, neighbors, Muslim 2625 + 4:36, snowy apartment block),
+  `tie` (tie your camel, Tirmidhi 2517 + 3:159, coffee shop lot), `mercy` (one part of a hundred, Muslim 2752 + 7:156, 100 lanterns), `plant` (the Hour and the palm shoot,
+  Al-Adab Al-Mufrad 479 + 99:7, red sky). Phone ayat: 20:131, 76:9, 3:159, 39:53, 55:60.
+- `src/cine/acts.ts` = shared pieces from that batch: `rig` (key/fill/rim that models a figure in any set), `shake`, `island`, `ladder`, `cottage`, `camel`, `horse`, `bird`, `chick`, `nest`, `cord` + `sagTo` (rope),
+  `lanterns(n)`, `crack` / `redSky` / `cracked`, `shoot`, `mushaf` (closed cover, no text), `aptDoor`, `corridor`, `kitchen`, `pot`, `bowl`, `cup`, `stream`, `post`, `X`,
+  `toLocal(figure, worldPoint)` (aim a turned figure's hand at a prop: use it for every held object).
+- `avatar` options: `beanie`, `puff` (puffer jacket), `hoodie`, `scarf` + `robe`. A held prop must sit below y ~1.45 or it hides the head.
+- `CineConfig`: `lessonHead` (text above the ayah instead of "LINE n"), `ctaShot` + `ctaCol` (ending phone over a live 3D set). The phone `range` must hold every Arabic word the English
+  quote covers: check the negation ("do not despair" needs the word before the verb).
+
 ## THE WINNING FORMAT (owner, Dec 1) - use this for every new video
 Owner: Kursi2 ("Ayat al-Kursi is the greatest ayah in the entire Quran... the Prophet ﷺ said it himself") got the MOST views of anything.
 Why it worked: calm narrator, hook straight to the point, full context of what is going on. Copy its structure exactly:

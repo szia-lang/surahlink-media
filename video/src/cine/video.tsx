@@ -51,24 +51,43 @@ const Proof: React.FC<{source: string; text: string; gold: string; size?: number
   );
 };
 export type Line = {ar: string; tr: string; en: string; lead?: string; at: number};
-const Lesson: React.FC<Line & {n: number; total: number}> = ({ar, tr, en, lead, n, total}) => {
+const Lesson: React.FC<Line & {n: number; total: number; head?: string}> = ({ar, tr, en, lead, n, total, head}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const s = pop(f, fps);
   return (
     <div style={{...glass, position: 'absolute', top: 170, left: 44, right: 44, padding: '26px 36px 36px', opacity: s, transform: `translateY(${interpolate(s, [0, 1], [-34, 0])}px)`}}>
-      <div style={{fontWeight: 900, fontSize: 30, letterSpacing: 5, color: '#ffd98a'}}>LINE {n} / {total}</div>
+      <div style={{fontWeight: 900, fontSize: 30, letterSpacing: 5, color: '#ffd98a'}}>{head ?? `LINE ${n} / ${total}`}</div>
       <div style={{fontFamily: QURAN_FONT, fontSize: ar.length > 78 ? 49 : ar.length > 60 ? 58 : 72, lineHeight: 1.95, paddingBottom: 18, color: GOLD, direction: 'rtl', textShadow: '0 0 40px rgba(255,170,60,.35)'}}>{ar}</div>
       <div style={{fontWeight: 800, fontStyle: 'italic', fontSize: 38, lineHeight: 1.2, color: '#b9cdf0'}}>{tr}</div>
       {lead && <div style={{fontWeight: 800, fontSize: 40, color: '#ffd98a', marginTop: 12}}>{lead}</div>}
-      <div style={{fontWeight: 900, fontSize: 49, lineHeight: 1.15, color: '#fff', marginTop: lead ? 2 : 12}}>{en}</div>
+      <div style={{fontWeight: 900, fontSize: 49, lineHeight: 1.15, color: '#fff', textWrap: 'balance', marginTop: lead ? 2 : 12}}>{en}</div>
     </div>
   );
 };
 const Small: React.FC<{text: string}> = ({text}) => <div style={{position: 'absolute', top: 1560, left: 60, right: 60, textAlign: 'center', fontFamily: nunito, fontWeight: 800, fontSize: 38, color: '#e4e9f6', textShadow: soft}}>{text}</div>;
 
+// the app screen over a live 3D set: words light up one by one, bar fills
+const AppCard: React.FC<CineConfig['phone'] & {col: [string, string]}> = ({refKey, range, tr, label, col}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps, s = pop(f + 3, fps); const ws = ayat[refKey].words.slice(range[0], range[1] + 1).map((w, i, l) => (i === l.length - 1 ? w.replace(/[\u06D6-\u06DB]/g, '') : w)), per = 1.15 / ws.length;
+  return (
+    <AbsoluteFill style={{background: 'linear-gradient(rgba(4,6,12,.34), rgba(4,6,12,.12) 40%, rgba(4,6,12,.5))'}}>
+      <div style={{position: 'absolute', top: 330, left: 140, right: 140, height: 1010, borderRadius: 76, border: '15px solid #0a0b10', background: `linear-gradient(${col[0]}, #0a0f1a)`, boxShadow: '0 50px 110px rgba(0,0,0,.65), 0 0 0 3px rgba(255,255,255,.16)', textAlign: 'center', fontFamily: nunito, transform: `translateY(${interpolate(s, [0, 1], [180, 0])}px) rotate(${interpolate(s, [0, 1], [-5, -1.2]) + Math.sin(t * 1.6) * 0.5}deg)`, overflow: 'hidden'}}>
+        <div style={{width: 190, height: 34, borderRadius: 20, background: '#0a0b10', margin: '18px auto 0'}} />
+        <div style={{fontWeight: 900, fontSize: 58, color: '#fff', marginTop: 34}}>SuraLink</div>
+        <div style={{fontWeight: 800, fontSize: 33, letterSpacing: 3, color: col[1], marginTop: 12}}>{label}</div>
+        <div style={{height: 12, borderRadius: 8, background: 'rgba(255,255,255,.18)', margin: '34px 70px 0'}}><div style={{height: 12, borderRadius: 8, background: col[1], width: `${Math.min(100, (t / 1.5) * 100)}%`}} /></div>
+        <div style={{fontFamily: QURAN_FONT, fontSize: 92, lineHeight: 1.95, direction: 'rtl', margin: '26px 30px 0', minHeight: 350, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignContent: 'center'}}>
+          {ws.map((w, i) => { const on = t >= i * per; return <span key={i} style={{margin: '0 14px', color: on ? col[1] : 'rgba(255,255,255,.35)', textShadow: on ? '0 0 40px rgba(255,190,90,.45)' : 'none'}}>{w}</span>; })}
+        </div>
+        <div style={{fontWeight: 900, fontSize: 50, color: '#fff', lineHeight: 1.18, margin: '20px 44px 0', opacity: Math.min(1, Math.max(0, (t - 0.25) * 3))}}>“{tr}”</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
 export type CineShot = [at: number, build: () => Shot, look?: Look];
 export type CineConfig = {
   audio: string; duration: number; ready: boolean; title: React.ReactNode; hookEnd: number; shots: CineShot[]; words: [number, number, string, ('gold' | 'tick')?][];
   proof: {at: number; end: number; source: string; text: string; gold: string; size?: number; build?: () => Shot; look?: Look}; lines: Line[]; linesEnd: number; small?: [number, number, string][];
+  lessonHead?: string; ctaShot?: () => Shot; ctaCol?: [string, string];
   cta: number; endCard: number; loop: number; phone: {refKey: keyof typeof ayat; range: [number, number]; tr: string; label: string};
 };
 export const CineVideo: React.FC<{c: CineConfig}> = ({c}) => {
@@ -80,9 +99,9 @@ export const CineVideo: React.FC<{c: CineConfig}> = ({c}) => {
       {seg(0, c.hookEnd, c.title, 't')}
       {c.words.map(([a, b, text, k], i) => seg(a, b, <Word text={text} gold={k === 'gold'} tick={k === 'tick'} />, 'w' + i))}
       {seg(c.proof.at, c.proof.end, <Proof {...c.proof} />, 'p')}
-      {c.lines.map((l, i) => seg(l.at, i + 1 < c.lines.length ? c.lines[i + 1].at : c.linesEnd, <Lesson {...l} n={i + 1} total={c.lines.length} />, 'l' + i))}
+      {c.lines.map((l, i) => seg(l.at, i + 1 < c.lines.length ? c.lines[i + 1].at : c.linesEnd, <Lesson {...l} n={i + 1} total={c.lines.length} head={c.lessonHead} />, 'l' + i))}
       {(c.small ?? []).map(([a, b, text], i) => seg(a, b, <Small text={text} />, 'm' + i))}
-      {seg(c.cta, c.endCard, <PhoneAyah {...c.phone} />, 'c')}
+      {seg(c.cta, c.endCard, c.ctaShot ? <><Shot3D build={c.ctaShot} look={c.shots[0][2]} /><AppCard {...c.phone} col={c.ctaCol ?? ['#0e1a2e', '#ffc95e']} /></> : <PhoneAyah {...c.phone} />, 'c')}
       {seg(c.endCard, c.loop, <EndCard {...endCardDefaults} />, 'e')}
       {seg(c.loop, c.duration, <Freeze frame={0}><AbsoluteFill><Shot3D build={c.shots[0][1]} look={c.shots[0][2]} />{c.title}</AbsoluteFill></Freeze>, 'z')}
       {c.ready && <Audio src={staticFile(c.audio)} />}

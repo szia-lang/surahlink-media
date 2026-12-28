@@ -149,6 +149,16 @@ import {eyeCfg} from './cine/eye';
 const CineEye: React.FC = () => <CineVideo c={eyeCfg} />;
 import {emptyCfg} from './cine/empty';
 const CineEmpty: React.FC = () => <CineVideo c={emptyCfg} />;
+import {feedCfg} from './cine/feed';
+const CineFeed: React.FC = () => <CineVideo c={feedCfg} />;
+import {soupCfg} from './cine/soup';
+const CineSoup: React.FC = () => <CineVideo c={soupCfg} />;
+import {tieCfg} from './cine/tie';
+const CineTie: React.FC = () => <CineVideo c={tieCfg} />;
+import {mercyCfg} from './cine/mercy';
+const CineMercy: React.FC = () => <CineVideo c={mercyCfg} />;
+import {plantCfg} from './cine/plant';
+const CinePlant: React.FC = () => <CineVideo c={plantCfg} />;
 import {DuaPraise, DuaLove, DuaHayy, praise as dPraise, love as dLove, hayy as dHayy} from './stories11/duas17';
 import {PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, HOOK_DURATIONS} from './hooks/HookTests';
 
@@ -327,6 +337,11 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="CineRestart" component={CineRestart} durationInFrames={Math.round(restartCfg.duration * 60)} fps={60} width={1080} height={1920} />
       <Composition id="CineEye" component={CineEye} durationInFrames={Math.round(eyeCfg.duration * 60)} fps={60} width={1080} height={1920} />
       <Composition id="CineEmpty" component={CineEmpty} durationInFrames={Math.round(emptyCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineFeed" component={CineFeed} durationInFrames={Math.round(feedCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineSoup" component={CineSoup} durationInFrames={Math.round(soupCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineTie" component={CineTie} durationInFrames={Math.round(tieCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineMercy" component={CineMercy} durationInFrames={Math.round(mercyCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CinePlant" component={CinePlant} durationInFrames={Math.round(plantCfg.duration * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusA" component={YunusA} durationInFrames={Math.round(HOOK_DURATIONS.YunusA * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusB" component={YunusB} durationInFrames={Math.round(HOOK_DURATIONS.YunusB * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusC" component={YunusC} durationInFrames={Math.round(HOOK_DURATIONS.YunusC * 60)} fps={60} width={1080} height={1920} />
