@@ -288,6 +288,21 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
 - `CineConfig`: `lessonHead` (text above the ayah instead of "LINE n"), `ctaShot` + `ctaCol` (ending phone over a live 3D set). The phone `range` must hold every Arabic word the English
   quote covers: check the negation ("do not despair" needs the word before the verb).
 
+- OWNER, Dec 29: "bring down the narrator's emotion a little bit more" + a list of top dua videos (20 entries, 15 different duas). Now the DEFAULT narration:
+  - `eleven_v4`, Christopher, text starts with the single tag `[deadpan]`, `{"voice_settings": {"stability": 1.0}}`, one take. `[calm, matter of fact]` was not flatter.
+  - Then compress the pitch range around the median with k = 0.72 (pitch kept, words kept) and speed up 1.15x; divide `timings.json` by the same factor.
+    Measured pitch spread: 3.4-3.9 semitones (last batch 5.0-5.8), so it is audibly plainer without sounding robotic.
+  - This replaces the "no delivery tags" rule above for this one tag only. Lines stay plain statements.
+- The list's winning layout (40-60 s): hook with a small "1 DUA" tag over a big title -> relatable problem with label chips -> "The Prophet ﷺ said" + quote card with reference ->
+  the dua line by line (Arabic, transliteration, English, counter "1/4") -> when to say it with green ticks -> CTA. The list has 15 different duas; with this batch only the study dua (Allahumma-nfa'ni bima 'allamtani, Ibn Majah 251, 3 entries, 710K views at best) is still to do.
+- Batch for Dec 30 (3 US + 2 regular): `newcar` (car dealership, yellow SUV), `good` (when life is good, sandcastle and wave), `badday` (personal rain cloud in a sunny city),
+  `health` (worst diseases, Abu Dawud 1554, microscope world), `outweigh` (four phrases, Muslim 2726, playground seesaw; phone 18:109).
+  Juwayriyah is an empty mat with moving window light; "heavy as His Throne" is only a night sky, the Throne is never drawn.
+  Notes: the bad-day hadith's reference follows the owner's file and its grade was not confirmed online, its Arabic has no vowel marks; the car dua was first taught for a camel.
+- LABELS AND PAPER near the key light blow out: colour them `#b8b09c`-`#d8d0c0`, never `#fff`; exposure ~0.78-0.84, bloom ~0.17, contrast 0.5 for daytime sets.
+  Hook with something overhead: camera further back and lookAt y ~1.6-1.72 so it shows under the title. Lesson card covers the top ~39%. A held prop must be within ~0.55 m of the shoulder.
+- `out/` keeps the finished videos; the masters in the scratchpad are ~0.5-1 GB each, so clear the old ones before a batch (a full disk breaks a render).
+
 ## THE WINNING FORMAT (owner, Dec 1) - use this for every new video
 Owner: Kursi2 ("Ayat al-Kursi is the greatest ayah in the entire Quran... the Prophet ﷺ said it himself") got the MOST views of anything.
 Why it worked: calm narrator, hook straight to the point, full context of what is going on. Copy its structure exactly:

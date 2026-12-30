@@ -159,6 +159,16 @@ import {mercyCfg} from './cine/mercy';
 const CineMercy: React.FC = () => <CineVideo c={mercyCfg} />;
 import {plantCfg} from './cine/plant';
 const CinePlant: React.FC = () => <CineVideo c={plantCfg} />;
+import {newcarCfg} from './cine/newcar';
+const CineNewcar: React.FC = () => <CineVideo c={newcarCfg} />;
+import {goodCfg} from './cine/good';
+const CineGood: React.FC = () => <CineVideo c={goodCfg} />;
+import {baddayCfg} from './cine/badday';
+const CineBadday: React.FC = () => <CineVideo c={baddayCfg} />;
+import {healthCfg} from './cine/health';
+const CineHealth: React.FC = () => <CineVideo c={healthCfg} />;
+import {outweighCfg} from './cine/outweigh';
+const CineOutweigh: React.FC = () => <CineVideo c={outweighCfg} />;
 import {DuaPraise, DuaLove, DuaHayy, praise as dPraise, love as dLove, hayy as dHayy} from './stories11/duas17';
 import {PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, HOOK_DURATIONS} from './hooks/HookTests';
 
@@ -342,6 +352,11 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="CineTie" component={CineTie} durationInFrames={Math.round(tieCfg.duration * 60)} fps={60} width={1080} height={1920} />
       <Composition id="CineMercy" component={CineMercy} durationInFrames={Math.round(mercyCfg.duration * 60)} fps={60} width={1080} height={1920} />
       <Composition id="CinePlant" component={CinePlant} durationInFrames={Math.round(plantCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineNewcar" component={CineNewcar} durationInFrames={Math.round(newcarCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineGood" component={CineGood} durationInFrames={Math.round(goodCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineBadday" component={CineBadday} durationInFrames={Math.round(baddayCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineHealth" component={CineHealth} durationInFrames={Math.round(healthCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineOutweigh" component={CineOutweigh} durationInFrames={Math.round(outweighCfg.duration * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusA" component={YunusA} durationInFrames={Math.round(HOOK_DURATIONS.YunusA * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusB" component={YunusB} durationInFrames={Math.round(HOOK_DURATIONS.YunusB * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusC" component={YunusC} durationInFrames={Math.round(HOOK_DURATIONS.YunusC * 60)} fps={60} width={1080} height={1920} />
