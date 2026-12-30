@@ -387,3 +387,8 @@ Always stop before the final Schedule/Publish click and let the owner confirm.
 - Never let a held prop pass in front of a face, and keep side labels inside x ±0.44.
 - Check any animal's joints in stills at both ends of the movement. Calm flap: ~12–15 rad/s.
 - `scripts/fix-cine.sh <Name> a-b [a-b …]` re-renders several frame ranges with one bundle and splices them in.
+
+### Lessons from the Dec 30 batch's final check
+- Two shots in a row in the same set read as one long still shot: change the angle clearly (wide, top-down, floor level) even when the scene must stay empty.
+- Check stills at the first AND last frame of a push-in: signs and windows that fit at the start slid off the edge by the end. After a new angle, look for ceiling beams in the way.
+- Lamp flicker: one slow fade, not several quick flips.
