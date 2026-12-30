@@ -405,3 +405,5 @@ Always stop before the final Schedule/Publish click and let the owner confirm.
 - If an Arabic card wraps with one word left over, split the line into shorter cards by code (`split('، ')`), never by typing.
 - Things that matter must sit above the caption (it is at ~72% height): aim the camera lower to lift them.
 - A container restart kills renders. `scripts/render-cine.sh` takes a 5th argument, a work folder: run the same command again and it only makes the missing frames.
+- Climbing steps: plant the feet with `toLocal` on the visible part of each step (not its centre) and lift the foot before moving it forward, or the shins pass through the next step.
+- `scripts/stills.mjs` now deletes its own bundle. If the disk fills up, look for old `/tmp/remotion-webpack-bundle-*` folders first.
