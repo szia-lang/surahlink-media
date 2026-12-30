@@ -404,3 +404,4 @@ Always stop before the final Schedule/Publish click and let the owner confirm.
 - Lying on the right side: rotate the avatar +90 degrees about z (head on the viewer's left, chest to camera). Top-down: roll -90 degrees about its own axis.
 - If an Arabic card wraps with one word left over, split the line into shorter cards by code (`split('، ')`), never by typing.
 - Things that matter must sit above the caption (it is at ~72% height): aim the camera lower to lift them.
+- A container restart kills renders. `scripts/render-cine.sh` takes a 5th argument, a work folder: run the same command again and it only makes the missing frames.
