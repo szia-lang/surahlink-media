@@ -299,6 +299,11 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   `health` (worst diseases, Abu Dawud 1554, microscope world), `outweigh` (four phrases, Muslim 2726, playground seesaw; phone 18:109).
   Juwayriyah is an empty mat with moving window light; "heavy as His Throne" is only a night sky, the Throne is never drawn.
   Notes: the bad-day hadith's reference follows the owner's file and its grade was not confirmed online, its Arabic has no vowel marks; the car dua was first taught for a camel.
+- Batch for Dec 31 (3 US + 2 regular, all from the owner's list): `study` (college finals, autumn campus + library, US), `noharm` (candy-coloured Main Street where pianos and safes miss, Tirmidhi 3388),
+  `mykids` (cherry blossom bus stop, mom + kids, Bukhari 3371, US), `tonight` (camping night, "your last words", Bukhari 247, six short dua cards), `enemy` (downtown wall shadows, stone rampart, Abu Dawud 1537, US).
+  Rules kept: the Prophet and his grandsons are never drawn (palms, sandals, tents); the stone wall is an object, never a picture of Allah; people who threaten are only flat shadows.
+  Notes: the study dua (Ibn Majah 251) has a disputed grade, so only its core words are used and nothing calls it "authentic". Proof cards quote the English text of the hadith dataset word for word (cut with "…").
+  With this batch every dua on the owner's list has been made; only travel and debt have not had the new look yet.
 - LABELS AND PAPER near the key light blow out: colour them `#b8b09c`-`#d8d0c0`, never `#fff`; exposure ~0.78-0.84, bloom ~0.17, contrast 0.5 for daytime sets.
   Hook with something overhead: camera further back and lookAt y ~1.6-1.72 so it shows under the title. Lesson card covers the top ~39%. A held prop must be within ~0.55 m of the shoulder.
 - `out/` keeps the finished videos; the masters in the scratchpad are ~0.5-1 GB each, so clear the old ones before a batch (a full disk breaks a render).
@@ -392,3 +397,10 @@ Always stop before the final Schedule/Publish click and let the owner confirm.
 - Two shots in a row in the same set read as one long still shot: change the angle clearly (wide, top-down, floor level) even when the scene must stay empty.
 - Check stills at the first AND last frame of a push-in: signs and windows that fit at the start slid off the edge by the end. After a new angle, look for ceiling beams in the way.
 - Lamp flicker: one slow fade, not several quick flips.
+
+### Lessons from the Dec 31 batch's stills
+- Transparent `label` cards over flat shadow planes need `depthWrite: false` and a higher `renderOrder`, or a box shows around them.
+- A live phone screen stays black until `show(t)` is called every frame; screens facing a spot light turn white, so tilt them ~0.4 rad.
+- Lying on the right side: rotate the avatar +90 degrees about z (head on the viewer's left, chest to camera). Top-down: roll -90 degrees about its own axis.
+- If an Arabic card wraps with one word left over, split the line into shorter cards by code (`split('، ')`), never by typing.
+- Things that matter must sit above the caption (it is at ~72% height): aim the camera lower to lift them.
