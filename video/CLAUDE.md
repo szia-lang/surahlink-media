@@ -409,3 +409,4 @@ Always stop before the final Schedule/Publish click and let the owner confirm.
 - `scripts/stills.mjs` now deletes its own bundle. If the disk fills up, look for old `/tmp/remotion-webpack-bundle-*` folders first.
 - A person behind a door needs a real opening (wall in pieces, a room behind, person standing inside it), or they show through the closed door. A long run of blips in one shot = two surfaces at the same height fighting: look for a stray `flat(...)` at y = 0.
 - An object that has landed in one shot must not fall again in the next.
+- Poured water = one solid `stream` into the hand plus tiny scattered drops below it; big spheres in a row look like beads. A hand on a friend's shoulder must stop in front of the cloth, not inside it.
