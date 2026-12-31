@@ -409,6 +409,7 @@ Always stop before the final Schedule/Publish click and let the owner confirm.
 - With a dua card on top, look at y ~1.7-2.6 so the action sits in the lower two thirds; an object falling from above must start below the card.
 - Avatar options `puff` + `beanie`, `hoodie`, a suit (hired.tsx `suit`) and a diver (sides.tsx `diver`) exist: copy them, change the colours.
 - Thrown paper should start at the tool, not at the figure's face (bills.tsx dig shot had to be re-rendered).
+- Found only in the finished renders (check these in stills next time): arms hidden behind the body in a side-on run (bring the near arm outside the torso); fast props crossing the face; floating badges/cards drifting off the right edge as the camera pushes in (check the shot's LAST frame); a light slit between two closed doors (add a batten); text wider than its bubble; a shot filmed from behind has no key light and too much fog (add a light on the camera's side, fog 0.03).
 
 ### Lessons from the Dec 31 batch's stills
 - Transparent `label` cards over flat shadow planes need `depthWrite: false` and a higher `renderOrder`, or a box shows around them.
