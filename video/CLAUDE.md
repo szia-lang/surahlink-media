@@ -303,7 +303,12 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   `mykids` (cherry blossom bus stop, mom + kids, Bukhari 3371, US), `tonight` (camping night, "your last words", Bukhari 247, six short dua cards), `enemy` (downtown wall shadows, stone rampart, Abu Dawud 1537, US).
   Rules kept: the Prophet and his grandsons are never drawn (palms, sandals, tents); the stone wall is an object, never a picture of Allah; people who threaten are only flat shadows.
   Notes: the study dua (Ibn Majah 251) has a disputed grade, so only its core words are used and nothing calls it "authentic". Proof cards quote the English text of the hadith dataset word for word (cut with "…").
-  With this batch every dua on the owner's list has been made; only travel and debt have not had the new look yet.
+- Batch for Jan 1 2027 (3 US + 2 regular), the last five of the owner's list: `bills` (debt like a mountain, Tirmidhi 3563, snowy alps + paper mountain, orange puffer, US),
+  `trip` (before you travel, Muslim 1342, red-rock desert + teal streamliner train, green hoodie, US), `hired` (when you need a job, Quran 28:24, glass tower + down escalator, blue suit, US),
+  `against` (when everyone is against you, Muslim 3005, school gym dodgeball / tug of war / pop-up book, red hoodie), `sides` (all six sides, Abu Dawud 5074, underwater shark cage, orange diver).
+  EVERY dua on the owner's list now has a new-look video: ask for (or pick) new duas next time, and never reuse these five worlds.
+  Rules kept: Musa, the two women, the boy, the king and his men are never drawn (staff + bundle + closed gate, a flock, an empty crown, a pop-up book with wooden pegs where the boy is only a small glow);
+  words like "HE WAS OFFERED WORK" never sit over the avatar, so nobody can read the avatar as a prophet. Sharks and fish have no eyes.
 - LABELS AND PAPER near the key light blow out: colour them `#b8b09c`-`#d8d0c0`, never `#fff`; exposure ~0.78-0.84, bloom ~0.17, contrast 0.5 for daytime sets.
   Hook with something overhead: camera further back and lookAt y ~1.6-1.72 so it shows under the title. Lesson card covers the top ~39%. A held prop must be within ~0.55 m of the shoulder.
 - `out/` keeps the finished videos; the masters in the scratchpad are ~0.5-1 GB each, so clear the old ones before a batch (a full disk breaks a render).
@@ -397,6 +402,13 @@ Always stop before the final Schedule/Publish click and let the owner confirm.
 - Two shots in a row in the same set read as one long still shot: change the angle clearly (wide, top-down, floor level) even when the scene must stay empty.
 - Check stills at the first AND last frame of a push-in: signs and windows that fit at the start slid off the edge by the end. After a new angle, look for ceiling beams in the way.
 - Lamp flicker: one slow fade, not several quick flips.
+
+### Lessons from the Jan 1 batch's stills
+- Glowing plates around a figure: normal blending, opacity <= 0.08 at rest and <= 0.25 at a flash, edge colour ~(1.2, 0.8, 0.25). Higher values stack up with bloom into a grey-white fog that hides what is behind.
+- Wide things (train, shark, escalator) in a 9:16 frame: point them toward the camera so the body recedes in depth, or move the camera to z ~6-7.5; side-on only the nose or a wall of metal is seen.
+- With a dua card on top, look at y ~1.7-2.6 so the action sits in the lower two thirds; an object falling from above must start below the card.
+- Avatar options `puff` + `beanie`, `hoodie`, a suit (hired.tsx `suit`) and a diver (sides.tsx `diver`) exist: copy them, change the colours.
+- Thrown paper should start at the tool, not at the figure's face (bills.tsx dig shot had to be re-rendered).
 
 ### Lessons from the Dec 31 batch's stills
 - Transparent `label` cards over flat shadow planes need `depthWrite: false` and a higher `renderOrder`, or a box shows around them.
