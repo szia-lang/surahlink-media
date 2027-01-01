@@ -67,7 +67,7 @@ const Small: React.FC<{text: string}> = ({text}) => <div style={{position: 'abso
 
 // the app screen over a live 3D set: words light up one by one, bar fills
 const AppCard: React.FC<CineConfig['phone'] & {col: [string, string]}> = ({refKey, range, tr, label, col}) => {
-  const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps, s = pop(f + 3, fps); const ws = ayat[refKey].words.slice(range[0], range[1] + 1).map((w, i, l) => (i === l.length - 1 ? w.replace(/[\u06D6-\u06DB]/g, '') : w)), per = 1.15 / ws.length;
+  const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps, s = pop(f + 3, fps); const ws = ayat[refKey].words.slice(range[0], range[1] + 1).map((w) => w.replace(/\u06DE/g, '')).map((w, i, l) => (i === l.length - 1 ? w.replace(/[\u06D6-\u06DB]/g, '') : w)), per = 1.15 / ws.length;
   return (
     <AbsoluteFill style={{background: 'linear-gradient(rgba(4,6,12,.34), rgba(4,6,12,.12) 40%, rgba(4,6,12,.5))'}}>
       <div style={{position: 'absolute', top: 330, left: 140, right: 140, height: 1010, borderRadius: 76, border: '15px solid #0a0b10', background: `linear-gradient(${col[0]}, #0a0f1a)`, boxShadow: '0 50px 110px rgba(0,0,0,.65), 0 0 0 3px rgba(255,255,255,.16)', textAlign: 'center', fontFamily: nunito, transform: `translateY(${interpolate(s, [0, 1], [180, 0])}px) rotate(${interpolate(s, [0, 1], [-5, -1.2]) + Math.sin(t * 1.6) * 0.5}deg)`, overflow: 'hidden'}}>

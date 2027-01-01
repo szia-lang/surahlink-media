@@ -309,6 +309,13 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   EVERY dua on the owner's list now has a new-look video: ask for (or pick) new duas next time, and never reuse these five worlds.
   Rules kept: Musa, the two women, the boy, the king and his men are never drawn (staff + bundle + closed gate, a flock, an empty crown, a pop-up book with wooden pegs where the boy is only a small glow);
   words like "HE WAS OFFERED WORK" never sit over the avatar, so nobody can read the avatar as a prophet. Sharks and fish have no eyes.
+- Batch for Jan 2 2027 (3 US + 2 regular). The owner asked for "the rest of the top 20" but none were left, so these are five NEW duas in the same layout:
+  `garden` (Paradise asks for you, Tirmidhi 2572, rose garden + emerald door + three numbered lamps, woman in purple), `heart` (low iman, Tirmidhi 3522 + Ibn Majah 88, heart-shaped balloon over lavender,
+  feather in the desert, coral sweater), `missed` (missed prayers, Quran 14:40, hill street with a cable car per prayer, yellow sweater + teal beanie, US), `apart` (everything falling apart, Muslim 2720,
+  farmhouse in sunflowers rebuilt line by line, teal sweater, US), `grudge` (Quran 59:10, neon bowling alley, grudge ball on a chain, lime hoodie, US). Never reuse these five worlds.
+  Rules kept: Ibrahim is never drawn (empty valley, low stones); the "two fingers" wording is never said or shown; Paradise is only a closed door; "HE KNEW WHERE TO START" sits over an empty porch.
+  ElevenLabs credits ran out (reset ~Jan 10 2027). `grudge` = one short new take + matching lines cut from `against`, `missed`, `heart` and `plant` (all Christopher, flat, 1.15x):
+  see `scripts/splice-narration-example.py` (cuts at the quietest point near each word edge, matches loudness). Estimate the credits for the whole batch BEFORE recording the first take.
 - LABELS AND PAPER near the key light blow out: colour them `#b8b09c`-`#d8d0c0`, never `#fff`; exposure ~0.78-0.84, bloom ~0.17, contrast 0.5 for daytime sets.
   Hook with something overhead: camera further back and lookAt y ~1.6-1.72 so it shows under the title. Lesson card covers the top ~39%. A held prop must be within ~0.55 m of the shoulder.
 - `out/` keeps the finished videos; the masters in the scratchpad are ~0.5-1 GB each, so clear the old ones before a batch (a full disk breaks a render).
@@ -410,6 +417,14 @@ Always stop before the final Schedule/Publish click and let the owner confirm.
 - Avatar options `puff` + `beanie`, `hoodie`, a suit (hired.tsx `suit`) and a diver (sides.tsx `diver`) exist: copy them, change the colours.
 - Thrown paper should start at the tool, not at the figure's face (bills.tsx dig shot had to be re-rendered).
 - Found only in the finished renders (check these in stills next time): arms hidden behind the body in a side-on run (bring the near arm outside the torso); fast props crossing the face; floating badges/cards drifting off the right edge as the camera pushes in (check the shot's LAST frame); a light slit between two closed doors (add a batten); text wider than its bubble; a shot filmed from behind has no key light and too much fog (add a light on the camera's side, fog 0.03).
+
+### Lessons from the Jan 2 batch's stills
+- Memory: a full render (3 browsers) plus THREE still sheets at once ran out of memory and killed the render. One or two sheets at most while a render runs. `all.sh` prints "exit 0" even then: trust the mp4, not the line.
+- `livePhone` draws on 540x1130. It is small by default: scale 2-3 for a phone that must be read, and turn it away from the sun side or the screen washes out.
+- A robe (`robe` option) stands up like a cone in sujood: hide it and use a rounded cover (garden.tsx `drape`).
+- Vehicles driving away must show their rear (missed.tsx `tram(name, glow, true)`), not the headlamp.
+- Point lights near a pale wall, steps or white pins blow out fast: start at 1-2.5, not 6-9. Halos scale with their group.
+- A word on a big ball/block behind the figure: move the figure to the left third and tilt the ball so the word sits above the shoulder.
 
 ### Lessons from the Dec 31 batch's stills
 - Transparent `label` cards over flat shadow planes need `depthWrite: false` and a higher `renderOrder`, or a box shows around them.
