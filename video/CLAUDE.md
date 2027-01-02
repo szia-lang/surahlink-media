@@ -425,6 +425,9 @@ Always stop before the final Schedule/Publish click and let the owner confirm.
 - Vehicles driving away must show their rear (missed.tsx `tram(name, glow, true)`), not the headlamp.
 - Point lights near a pale wall, steps or white pins blow out fast: start at 1-2.5, not 6-9. Halos scale with their group.
 - A word on a big ball/block behind the figure: move the figure to the left third and tilt the ball so the word sits above the shoulder.
+- Found only in the finished renders: the word on the hook's big prop was half covered by the avatar's arm ("RUDGE"): check FIRST, middle and last hook frame that every prop word is whole. If the hook shot changes, the loop ending must be re-rendered too.
+- A big `halo` at an impact (opacity 0.3) turns a dark set into grey-white fog: use ~0.1 and fade it in over ~10 frames.
+- Every US video needs one flag that is clearly visible for at least one shot (missed had only a hint: a small desk flag was added).
 
 ### Lessons from the Dec 31 batch's stills
 - Transparent `label` cards over flat shadow planes need `depthWrite: false` and a higher `renderOrder`, or a box shows around them.
