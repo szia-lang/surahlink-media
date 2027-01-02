@@ -199,6 +199,16 @@ import {apartCfg} from './cine/apart';
 const CineApart: React.FC = () => <CineVideo c={apartCfg} />;
 import {grudgeCfg} from './cine/grudge';
 const CineGrudge: React.FC = () => <CineVideo c={grudgeCfg} />;
+import {heavyCfg} from './cine/heavy';
+const CineHeavy: React.FC = () => <CineVideo c={heavyCfg} />;
+import {enoughCfg} from './cine/enough';
+const CineEnough: React.FC = () => <CineVideo c={enoughCfg} />;
+import {slipCfg} from './cine/slip';
+const CineSlip: React.FC = () => <CineVideo c={slipCfg} />;
+import {quitCfg} from './cine/quit';
+const CineQuit: React.FC = () => <CineVideo c={quitCfg} />;
+import {aloneCfg} from './cine/alone';
+const CineAlone: React.FC = () => <CineVideo c={aloneCfg} />;
 import {DuaPraise, DuaLove, DuaHayy, praise as dPraise, love as dLove, hayy as dHayy} from './stories11/duas17';
 import {PoorA, PoorB, PoorC, YunusA, YunusB, YunusC, HOOK_DURATIONS} from './hooks/HookTests';
 
@@ -402,6 +412,11 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="CineMissed" component={CineMissed} durationInFrames={Math.round(missedCfg.duration * 60)} fps={60} width={1080} height={1920} />
       <Composition id="CineApart" component={CineApart} durationInFrames={Math.round(apartCfg.duration * 60)} fps={60} width={1080} height={1920} />
       <Composition id="CineGrudge" component={CineGrudge} durationInFrames={Math.round(grudgeCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineHeavy" component={CineHeavy} durationInFrames={Math.round(heavyCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineEnough" component={CineEnough} durationInFrames={Math.round(enoughCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineSlip" component={CineSlip} durationInFrames={Math.round(slipCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineQuit" component={CineQuit} durationInFrames={Math.round(quitCfg.duration * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="CineAlone" component={CineAlone} durationInFrames={Math.round(aloneCfg.duration * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusA" component={YunusA} durationInFrames={Math.round(HOOK_DURATIONS.YunusA * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusB" component={YunusB} durationInFrames={Math.round(HOOK_DURATIONS.YunusB * 60)} fps={60} width={1080} height={1920} />
     <Composition id="YunusC" component={YunusC} durationInFrames={Math.round(HOOK_DURATIONS.YunusC * 60)} fps={60} width={1080} height={1920} />

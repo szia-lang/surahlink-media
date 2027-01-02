@@ -75,3 +75,5 @@ export const X = (s = 0.5, col = '#e8402a') => { const m = std(col, 0.4, {emissi
 void sm;
 // world point -> the local space of a figure that only moves and turns on y (for hand targets)
 export const toLocal = (g: THREE.Object3D, p: THREE.Vector3) => p.clone().sub(g.position).applyAxisAngle(V(0, 1, 0), -g.rotation.y).divideScalar(g.scale.x);
+// ---- US flag that waves: origin at the pole edge, cloth runs along +x
+export const flagOn = (w = 0.7, glow = 0) => { const h = w * 0.58, m = mesh(new THREE.PlaneGeometry(w, h, 24, 6).translate(w / 2, 0, 0), std('#fff', 0.85, {map: flagTex(), side: THREE.DoubleSide, ...(glow ? {emissive: new THREE.Color('#ffffff'), emissiveMap: flagTex(), emissiveIntensity: glow} : {})})); const p = m.geometry.attributes.position; return {m, wave: (t: number) => { for (let i = 0; i < p.count; i++) { const x = p.getX(i) / w; p.setZ(i, w * 0.09 * x * Math.sin(x * 7 - t * 7.5) + w * 0.02 * x * Math.sin(p.getY(i) * 9 + t * 5)); } p.needsUpdate = true; m.geometry.computeVertexNormals(); }}; };

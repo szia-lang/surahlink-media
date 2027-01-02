@@ -316,6 +316,13 @@ then SuraLink end card) -> loop (last ~1 s is the frozen first frame; voice: "An
   Rules kept: Ibrahim is never drawn (empty valley, low stones); the "two fingers" wording is never said or shown; Paradise is only a closed door; "HE KNEW WHERE TO START" sits over an empty porch.
   ElevenLabs credits ran out (reset ~Jan 10 2027). `grudge` = one short new take + matching lines cut from `against`, `missed`, `heart` and `plant` (all Christopher, flat, 1.15x):
   see `scripts/splice-narration-example.py` (cuts at the quietest point near each word edge, matches loudness). Estimate the credits for the whole batch BEFORE recording the first take.
+- Batch for Jan 3 2027 (3 US + 2 regular), five more NEW well-known duas (the owner's list is used up), same layout:
+  `slip` (when you mess up, Quran 7:23 + 2:37, pastel laundromat, ink stain that only leaves when the dua is accepted, white hoodie), `heavy` (too much to carry, Quran 2:286, brownstone street and moving boxes, cobalt hoodie, US),
+  `enough` (nothing is ever enough, Muslim 2722, big-box store and four jars, tomato sweater, US), `quit` (feel like quitting, Quran 7:126 + 7:120-121, ocean marathon with a bucket of water, purple sweater, US),
+  `alone` (Quran 21:89 + 19:4, rock in the sea, lighthouse, aurora, lantern, yellow hoodie). Never reuse these five worlds.
+  Rules kept: Adam and his wife = two lines of footprints on empty sand (never a garden); the magicians = ropes and staffs on sand, Pharaoh = an empty throne; Zakariya = an empty niche, a lamp, a staff, two pairs of sandals. Shoes never stand on a prayer rug.
+  Credits were available again on Jan 2 (about 40,000 left after this batch). One take came back with no word timings: phrase starts were read from the silence gaps.
+  `acts.ts` gained `flagOn(width, glow)`: a waving US flag to hang on any pole.
 - LABELS AND PAPER near the key light blow out: colour them `#b8b09c`-`#d8d0c0`, never `#fff`; exposure ~0.78-0.84, bloom ~0.17, contrast 0.5 for daytime sets.
   Hook with something overhead: camera further back and lookAt y ~1.6-1.72 so it shows under the title. Lesson card covers the top ~39%. A held prop must be within ~0.55 m of the shoulder.
 - `out/` keeps the finished videos; the masters in the scratchpad are ~0.5-1 GB each, so clear the old ones before a batch (a full disk breaks a render).
@@ -428,6 +435,14 @@ Always stop before the final Schedule/Publish click and let the owner confirm.
 - Found only in the finished renders: the word on the hook's big prop was half covered by the avatar's arm ("RUDGE"): check FIRST, middle and last hook frame that every prop word is whole. If the hook shot changes, the loop ending must be re-rendered too.
 - A big `halo` at an impact (opacity 0.3) turns a dark set into grey-white fog: use ~0.1 and fade it in over ~10 frames.
 - Every US video needs one flag that is clearly visible for at least one shot (missed had only a hint: a small desk flag was added).
+
+### Lessons from the Jan 3 batch's stills
+- Hook with a runner and something far behind them (finish gate): put the camera at ~1.5 m and look level, so the gate sits between the title and the head instead of behind the head.
+- A camera that tracks sideways must follow the avatar, not the prop: follow at about half the prop's speed and check the LAST hook frame.
+- Hand lantern: halo 0.16 and point light ~1.1 at most, and swing it beside the head, never in front of it (0.5 and 3.2 erased the face).
+- Stains or stickers on a top: flat blobs (z scale ~0.14) that follow the chest curve, matte; round shiny ones look like balloons.
+- Glass jars: `MeshBasicMaterial` at opacity ~0.17 plus rims and two thin highlights; glossy transparent glass turns milky.
+- Signs on a back wall must fit the 9:16 width at that distance (half width = 0.19 x distance), or only part of the words shows.
 
 ### Lessons from the Dec 31 batch's stills
 - Transparent `label` cards over flat shadow planes need `depthWrite: false` and a higher `renderOrder`, or a box shows around them.
